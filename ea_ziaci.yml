@@ -1,0 +1,226 @@
+import: 
+     - premenne.yml
+     - demo_ziaci.yml
+     - edu_ziaci.yml
+     
+
+globals:          
+     globaltable:
+         path: globaltable.csv
+         transposed: True 
+         fields:
+            - PERIOD: int
+            - MALE_RA: float
+            - FEMALE_RA_0: float 
+            - FEMALE_RA_1: float 
+            - FEMALE_RA_2: float 
+            - FEMALE_RA_3_4: float 
+            - FEMALE_RA_5: float 
+
+    
+entities: 
+     person: 
+         fields:           
+            - retired: {type: bool, initialdata: False}
+            - working_retired: {type: bool, initialdata: False}
+            - retired_early: {type: bool, initialdata: False}
+            - toret: {type: int, initialdata: False}   
+            - typ_skoly1y: {type: int, initialdata: False}       
+            
+         macros:
+            MALE_RA: globaltable.MALE_RA[period]
+            FEMALE_RA_0: globaltable.FEMALE_RA_0[period]
+            FEMALE_RA_1: globaltable.FEMALE_RA_1[period]
+            FEMALE_RA_2: globaltable.FEMALE_RA_2[period]
+            FEMALE_RA_3_4: globaltable.FEMALE_RA_3_4[period]
+            FEMALE_RA_5: globaltable.FEMALE_RA_5[period]
+
+            
+         processes: 
+            statusing(): 
+               - status1y: status                             
+               - status: -1
+
+              
+            retirement():
+               - retired: if(ISMALE and age_float>MALE_RA, True, retired)
+               - retired: if(ISFEMALE and age_float>FEMALE_RA_0 and number_children==0, True, retired)
+               - retired: if(ISFEMALE and age_float>FEMALE_RA_1 and number_children==1, True, retired)
+               - retired: if(ISFEMALE and age_float>FEMALE_RA_2 and number_children==2, True, retired)
+               - retired: if(ISFEMALE and age_float>FEMALE_RA_3_4 and number_children>=3 and number_children<=4, True, retired)
+               - retired: if(ISFEMALE and age_float>FEMALE_RA_5 and number_children>=5, True, retired)               
+               - toret: if(ISMALE,  trunc(age_float-MALE_RA), 
+                        if(number_children==0, trunc(age_float-FEMALE_RA_0),
+                        if(number_children==1, trunc(age_float-FEMALE_RA_1),
+                        if(number_children==2, trunc(age_float-FEMALE_RA_2),
+                        if(number_children>=3 and number_children<=4, trunc(age_float-FEMALE_RA_3_4), trunc(age_float-FEMALE_RA_5))))))
+               
+
+ 
+               - status: if(retired, 4, status)
+
+               - status: if(status1y==4 and age>=63, 4, status)
+
+
+#               - status: if(nace1y>0 and status==-1, 1, status)
+
+# logit ret_work ISFEMALE PRIMARY LOWER_SECONDARY UPPER_SECONDARY POST_SECONDARY L_AGRO L_INDUSTRY L_ENERGY L_CONSTRUCTION L_MAR_SERVICES_1 L_MAR_SERVICES_2 L_PROF_AND_ADM_SERVICES L_NMAR_SERVICES L_OTHER
+#               - working_retired_score: logit_score(ISFEMALE*(-0.8475698)+PRIMARY*(-2.138078)+LOWER_SECONDARY*(-0.8904242)+UPPER_SECONDARY*(-0.7684793)+POST_SECONDARY*(0.2766699)+L_AGRO*(1.390121)+L_INDUSTRY*(0.4612937)+L_ENERGY*(0.7377011)+L_CONSTRUCTION*(0.965102)+L_MAR_SERVICES_1*(0.1229672)+L_MAR_SERVICES_2*(-0.3177247)+L_PROF_AND_ADM_SERVICES*(1.417465)+L_NMAR_SERVICES*(1.002174)+L_OTHER*(1.527506)+1*(-3.648906))
+               - working_retired_score: if(nace1y>0, 1, 0) 
+               - working_retired_score: if(typ_skoly>0, working_retired_score+1, working_retired_score) 
+               - working_retired: if(toret>=0 , 
+                                  if(ISMALE, align(working_retired_score, 'working_retired_male2.csv'), align(working_retired_score, 'working_retired_female2.csv')), False)   
+               - status: if(working_retired==True and nace1y>0, 1, status)   
+               - status: if((period==2022 or period==2023) and typ_skoly>0 and status==4, -1, status)
+ 
+              
+               - typ_skoly1y: typ_skoly
+
+               - typ_skoly: if(period==2022 or period==2023 or period==2024 or period==2025, -1, typ_skoly)
+               - skore: if(working_retired,1,0)
+               
+               - skore: if(typ_skoly1y==1,skore+1,0)
+               - typ_skoly_p: if(period==2022, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_22_1.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 1, typ_skoly)
+               - typ_skoly_p: if(period==2023, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_23_1.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 1, typ_skoly)
+               - typ_skoly_p: if(period==2024, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_24_1.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 1, typ_skoly)
+               - typ_skoly_p: if(period==2025, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_25_1.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 1, typ_skoly)
+
+               
+               - skore: if(typ_skoly1y==2,skore+1,0)
+               - typ_skoly_p: if(period==2022, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_22_2.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 2, typ_skoly)
+               - typ_skoly_p: if(period==2023, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_23_2.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 2, typ_skoly)
+               - typ_skoly_p: if(period==2024, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_24_2.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 2, typ_skoly)
+               - typ_skoly_p: if(period==2025, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_25_2.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 2, typ_skoly)
+
+               
+               - skore: if(typ_skoly1y==3,skore+1,0)
+               - typ_skoly_p: if(period==2022, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_22_3.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 3, typ_skoly)
+               - typ_skoly_p: if(period==2023, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_23_3.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 3, typ_skoly)
+               - typ_skoly_p: if(period==2024, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_24_3.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 3, typ_skoly)
+               - typ_skoly_p: if(period==2025, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_25_3.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 3, typ_skoly)
+
+
+               - skore: if(typ_skoly1y==4,skore+1,0)
+               - typ_skoly_p: if(period==2022, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_22_4.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 4, typ_skoly)
+               - typ_skoly_p: if(period==2023, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_23_4.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 4, typ_skoly)
+               - typ_skoly_p: if(period==2024, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_24_4.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 4, typ_skoly)
+               - typ_skoly_p: if(period==2025, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_25_4.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 4, typ_skoly)
+               
+               - skore: if(typ_skoly1y==5,skore+1,0)
+               - typ_skoly_p: if(period==2022, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_22_5.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 5, typ_skoly)
+               - typ_skoly_p: if(period==2023, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_23_5.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 5, typ_skoly)
+               - typ_skoly_p: if(period==2024, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_24_5.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 5, typ_skoly)
+               - typ_skoly_p: if(period==2025, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_25_5.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 5, typ_skoly)
+               
+               - skore: if(typ_skoly1y==6,skore+1,0)
+               - typ_skoly_p: if(period==2022, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_22_6.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 6, typ_skoly)
+               - typ_skoly_p: if(period==2023, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_23_6.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 6, typ_skoly)
+               - typ_skoly_p: if(period==2024, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_24_6.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 6, typ_skoly)
+               - typ_skoly_p: if(period==2025, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_25_6.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 6, typ_skoly)
+               
+               - skore: if(typ_skoly1y==7,skore+1,0)
+               - typ_skoly_p: if(period==2022, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_22_7.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 7, typ_skoly)
+               - typ_skoly_p: if(period==2023, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_23_7.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 7, typ_skoly)
+               - typ_skoly_p: if(period==2024, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_24_7.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 7, typ_skoly)
+               - typ_skoly_p: if(period==2025, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_25_7.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 7, typ_skoly)
+               
+               - skore: if(typ_skoly1y==8,skore+1,0)
+               - typ_skoly_p: if(period==2022, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_22_8.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 8, typ_skoly)
+               - typ_skoly_p: if(period==2023, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_23_8.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 8, typ_skoly)
+               - typ_skoly_p: if(period==2024, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_24_8.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 8, typ_skoly)
+               - typ_skoly_p: if(period==2025, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_25_8.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 8, typ_skoly)
+               
+               - skore: if(typ_skoly1y==9,skore+1,0)
+               - typ_skoly_p: if(period==2022, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_22_9.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 9, typ_skoly)
+               - typ_skoly_p: if(period==2023, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_23_9.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 9, typ_skoly)
+               - typ_skoly_p: if(period==2024, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_24_9.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 9, typ_skoly)
+               - typ_skoly_p: if(period==2025, if(age>=18 and age<=87 and typ_skoly==-1, align_abs(skore, 'align_ucitel_25_9.csv'),False),False)               
+               - typ_skoly: if(typ_skoly_p, 9, typ_skoly)
+               
+               - typ_skoly: if(period>2023 and toret>=0, if(status<>4 and working_retired, typ_skoly, -1), typ_skoly)
+
+               - status: if(typ_skoly>0, 1, status)
+               
+               
+            csv_init():
+               - csv(period, groupby(period, status, nace1y, sex, okres,working_retired, status1y, typ_skoly, period), fname='status_ucitelia_init.csv', mode='a')
+
+            
+            csv_output():
+               - csv(period, groupby(period, status, sex, working_retired, status1y, typ_skoly, typ_skoly1y, period), fname='status_ucitelia.csv', mode='a')
+               - csv(period, groupby(period, status, okres, typ_skoly, typ_skoly1y, status1y, period, filter=toret>=0), fname='toret_ucitelia.csv', mode='a')
+#               - csv(period, groupby(period, sex, age, okres, period), fname='age_sex.csv', mode='a')
+               - csv(period, groupby(period, sex, age, okres, period), fname='age_sex.csv', mode='a')
+               - csv(period, groupby(period, age, okres_m, hatlev, status, period, filter=age<=40 and hatlev<=6), fname='hatlev_1.csv', mode='a')
+               - csv(period, groupby(period, age, okres_m, hatlev, status, period, filter=age<=40 and hatlev>6 and hatlev<=12), fname='hatlev_2.csv', mode='a')
+               - csv(period, groupby(period, age, okres_m, hatlev, status, period, filter=age<=40 and hatlev>12), fname='hatlev_3.csv', mode='a')
+
+               - csv(period, groupby(period, sex, age, okres, status, hatlev,  period, filter=age>=0 and age<=25), fname='vystup_1.csv', mode='a')
+               - csv(period, groupby(period, sex, age, okres, status, hatlev,  period, filter=age>=26 and age<=50), fname='vystup_2.csv', mode='a')
+               - csv(period, groupby(period, sex, age, okres, status, hatlev,  period, filter=age>=51 and age<=75), fname='vystup_3.csv', mode='a')
+               - csv(period, groupby(period, sex, age, okres, status, hatlev,  period, filter=age>=76), fname='vystup_4.csv', mode='a')
+
+               - csv(period, groupby(period, sex, age, absolvent, hatlev,  hatfield, period, filter=age>14 and age<42 and hatlev>=9), fname='absolvent.csv', mode='a')
+ 
+simulation: 
+    init: 
+        - person: [age1, edulev_init, edufield_init, csv_init]
+    processes:
+        - person: [ageing, birth, death, mobilita_vnutorna, immigration, edulev, edufield, statusing, study, retirement, csv_output]
+#        - person: [ageing, birth, death, mobilita_vnutorna, immigration, edulev, edufield, statusing, study, retirement]
+
+    input:
+        path:   "INPUT_DATA"
+        file:   "cenzus.h5"
+
+    output:
+        path:   "OUTPUT_DATA"
+        file:   "simulation.h5"
+        
+    start_period: 2022
+    
+    periods: 19
+#    periods: 3
+#    periods: 1
+    random_seed: 1        
+     
+    
+     
+     
+     
+     

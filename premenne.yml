@@ -1,0 +1,1239 @@
+globals:
+     mobilita_pristahovani:
+         path: pristahovani.csv
+         transposed: True 
+         fields:
+               - PERIOD: int
+               - mob_pri_101: int
+               - mob_pri_102: int
+               - mob_pri_103: int
+               - mob_pri_104: int
+               - mob_pri_105: int
+               - mob_pri_106: int
+               - mob_pri_107: int
+               - mob_pri_108: int
+               - mob_pri_201: int
+               - mob_pri_202: int
+               - mob_pri_203: int
+               - mob_pri_204: int
+               - mob_pri_205: int
+               - mob_pri_206: int
+               - mob_pri_207: int
+               - mob_pri_301: int
+               - mob_pri_302: int
+               - mob_pri_303: int
+               - mob_pri_304: int
+               - mob_pri_305: int
+               - mob_pri_306: int
+               - mob_pri_307: int
+               - mob_pri_308: int
+               - mob_pri_309: int
+               - mob_pri_401: int
+               - mob_pri_402: int
+               - mob_pri_403: int
+               - mob_pri_404: int
+               - mob_pri_405: int
+               - mob_pri_406: int
+               - mob_pri_407: int
+               - mob_pri_501: int
+               - mob_pri_502: int
+               - mob_pri_503: int
+               - mob_pri_504: int
+               - mob_pri_505: int
+               - mob_pri_506: int
+               - mob_pri_507: int
+               - mob_pri_508: int
+               - mob_pri_509: int
+               - mob_pri_510: int
+               - mob_pri_511: int
+               - mob_pri_601: int
+               - mob_pri_602: int
+               - mob_pri_603: int
+               - mob_pri_604: int
+               - mob_pri_605: int
+               - mob_pri_606: int
+               - mob_pri_607: int
+               - mob_pri_608: int
+               - mob_pri_609: int
+               - mob_pri_610: int
+               - mob_pri_611: int
+               - mob_pri_612: int
+               - mob_pri_613: int
+               - mob_pri_701: int
+               - mob_pri_702: int
+               - mob_pri_703: int
+               - mob_pri_704: int
+               - mob_pri_705: int
+               - mob_pri_706: int
+               - mob_pri_707: int
+               - mob_pri_708: int
+               - mob_pri_709: int
+               - mob_pri_710: int
+               - mob_pri_711: int
+               - mob_pri_712: int
+               - mob_pri_713: int
+               - mob_pri_801: int
+               - mob_pri_802: int
+               - mob_pri_803: int
+               - mob_pri_804: int
+               - mob_pri_805: int
+               - mob_pri_806: int
+               - mob_pri_807: int
+               - mob_pri_808: int
+               - mob_pri_809: int
+               - mob_pri_810: int
+               - mob_pri_811: int
+               - mob_pri_999: int
+               
+     mobilita_pristahovani_zah:
+         path: mobilita_saldo.csv
+         transposed: True 
+         fields:
+               - PERIOD: int
+               - mob_zah_101: int
+               - mob_zah_102: int
+               - mob_zah_103: int
+               - mob_zah_104: int
+               - mob_zah_105: int
+               - mob_zah_106: int
+               - mob_zah_107: int
+               - mob_zah_108: int
+               - mob_zah_201: int
+               - mob_zah_202: int
+               - mob_zah_203: int
+               - mob_zah_204: int
+               - mob_zah_205: int
+               - mob_zah_206: int
+               - mob_zah_207: int
+               - mob_zah_301: int
+               - mob_zah_302: int
+               - mob_zah_303: int
+               - mob_zah_304: int
+               - mob_zah_305: int
+               - mob_zah_306: int
+               - mob_zah_307: int
+               - mob_zah_308: int
+               - mob_zah_309: int
+               - mob_zah_401: int
+               - mob_zah_402: int
+               - mob_zah_403: int
+               - mob_zah_404: int
+               - mob_zah_405: int
+               - mob_zah_406: int
+               - mob_zah_407: int
+               - mob_zah_501: int
+               - mob_zah_502: int
+               - mob_zah_503: int
+               - mob_zah_504: int
+               - mob_zah_505: int
+               - mob_zah_506: int
+               - mob_zah_507: int
+               - mob_zah_508: int
+               - mob_zah_509: int
+               - mob_zah_510: int
+               - mob_zah_511: int
+               - mob_zah_601: int
+               - mob_zah_602: int
+               - mob_zah_603: int
+               - mob_zah_604: int
+               - mob_zah_605: int
+               - mob_zah_606: int
+               - mob_zah_607: int
+               - mob_zah_608: int
+               - mob_zah_609: int
+               - mob_zah_610: int
+               - mob_zah_611: int
+               - mob_zah_612: int
+               - mob_zah_613: int
+               - mob_zah_701: int
+               - mob_zah_702: int
+               - mob_zah_703: int
+               - mob_zah_704: int
+               - mob_zah_705: int
+               - mob_zah_706: int
+               - mob_zah_707: int
+               - mob_zah_708: int
+               - mob_zah_709: int
+               - mob_zah_710: int
+               - mob_zah_711: int
+               - mob_zah_712: int
+               - mob_zah_713: int
+               - mob_zah_801: int
+               - mob_zah_802: int
+               - mob_zah_803: int
+               - mob_zah_804: int
+               - mob_zah_805: int
+               - mob_zah_806: int
+               - mob_zah_807: int
+               - mob_zah_808: int
+               - mob_zah_809: int
+               - mob_zah_810: int
+               - mob_zah_811: int
+           
+     fieldtable:
+         path: field_level.csv
+         fields:
+               - PERIOD: int
+               - GF0: float
+               - GF1: float
+               - GF2: float
+               - GF3: float
+               - GF4: float
+               - GF5: float
+               - GF6: float
+               - GF7: float
+               - GF8: float
+               - GF9: float
+               - GF10: float
+               - OF0: float
+               - OF1: float
+               - OF2: float
+               - OF3: float
+               - OF4: float
+               - OF5: float
+               - OF6: float
+               - OF7: float
+               - OF8: float
+               - OF9: float
+               - OF10: float
+               - KF0: float
+               - KF1: float
+               - KF2: float
+               - KF3: float
+               - KF4: float
+               - KF5: float
+               - KF6: float
+               - KF7: float
+               - KF8: float
+               - KF9: float
+               - KF10: float
+               - IF0: float
+               - IF1: float
+               - IF2: float
+               - IF3: float
+               - IF4: float
+               - IF5: float
+               - IF6: float
+               - IF7: float
+               - IF8: float
+               - IF9: float
+               - IF10: float
+               - VF0: float
+               - VF1: float
+               - VF2: float
+               - VF3: float
+               - VF4: float
+               - VF5: float
+               - VF6: float
+               - VF7: float
+               - VF8: float
+               - VF9: float
+               - VF10: float
+               - DF0: float
+               - DF1: float
+               - DF2: float
+               - DF3: float
+               - DF4: float
+               - DF5: float
+               - DF6: float
+               - DF7: float
+               - DF8: float
+               - DF9: float
+               - DF10: float
+
+     sos_okres_15:
+         path: sos_okres_15.csv
+         transposed: True 
+         fields:
+               - PERIOD: int
+               - sos_ok_15_100: float
+               - sos_ok_15_106: float
+               - sos_ok_15_107: float
+               - sos_ok_15_108: float
+               - sos_ok_15_201: float
+               - sos_ok_15_202: float
+               - sos_ok_15_203: float
+               - sos_ok_15_204: float
+               - sos_ok_15_205: float
+               - sos_ok_15_206: float
+               - sos_ok_15_207: float
+               - sos_ok_15_301: float
+               - sos_ok_15_302: float
+               - sos_ok_15_303: float
+               - sos_ok_15_304: float
+               - sos_ok_15_305: float
+               - sos_ok_15_306: float
+               - sos_ok_15_307: float
+               - sos_ok_15_308: float
+               - sos_ok_15_309: float
+               - sos_ok_15_401: float
+               - sos_ok_15_402: float
+               - sos_ok_15_403: float
+               - sos_ok_15_404: float
+               - sos_ok_15_405: float
+               - sos_ok_15_406: float
+               - sos_ok_15_407: float
+               - sos_ok_15_501: float
+               - sos_ok_15_502: float
+               - sos_ok_15_503: float
+               - sos_ok_15_504: float
+               - sos_ok_15_505: float
+               - sos_ok_15_506: float
+               - sos_ok_15_507: float
+               - sos_ok_15_508: float
+               - sos_ok_15_509: float
+               - sos_ok_15_510: float
+               - sos_ok_15_511: float
+               - sos_ok_15_601: float
+               - sos_ok_15_602: float
+               - sos_ok_15_603: float
+               - sos_ok_15_604: float
+               - sos_ok_15_605: float
+               - sos_ok_15_606: float
+               - sos_ok_15_607: float
+               - sos_ok_15_608: float
+               - sos_ok_15_609: float
+               - sos_ok_15_610: float
+               - sos_ok_15_611: float
+               - sos_ok_15_612: float
+               - sos_ok_15_613: float
+               - sos_ok_15_701: float
+               - sos_ok_15_702: float
+               - sos_ok_15_703: float
+               - sos_ok_15_704: float
+               - sos_ok_15_705: float
+               - sos_ok_15_706: float
+               - sos_ok_15_707: float
+               - sos_ok_15_708: float
+               - sos_ok_15_709: float
+               - sos_ok_15_710: float
+               - sos_ok_15_711: float
+               - sos_ok_15_712: float
+               - sos_ok_15_713: float
+               - sos_ok_15_801: float
+               - sos_ok_15_800: float
+               - sos_ok_15_806: float
+               - sos_ok_15_807: float
+               - sos_ok_15_808: float
+               - sos_ok_15_809: float
+               - sos_ok_15_810: float
+               - sos_ok_15_811: float
+               - sos_ok_15_999: float
+
+     sos_okres_16:
+         path: sos_okres_16.csv
+         transposed: True 
+         fields:
+               - PERIOD: int
+               - sos_ok_16_100: float
+               - sos_ok_16_106: float
+               - sos_ok_16_107: float
+               - sos_ok_16_108: float
+               - sos_ok_16_201: float
+               - sos_ok_16_202: float
+               - sos_ok_16_203: float
+               - sos_ok_16_204: float
+               - sos_ok_16_205: float
+               - sos_ok_16_206: float
+               - sos_ok_16_207: float
+               - sos_ok_16_301: float
+               - sos_ok_16_302: float
+               - sos_ok_16_303: float
+               - sos_ok_16_304: float
+               - sos_ok_16_305: float
+               - sos_ok_16_306: float
+               - sos_ok_16_307: float
+               - sos_ok_16_308: float
+               - sos_ok_16_309: float
+               - sos_ok_16_401: float
+               - sos_ok_16_402: float
+               - sos_ok_16_403: float
+               - sos_ok_16_404: float
+               - sos_ok_16_405: float
+               - sos_ok_16_406: float
+               - sos_ok_16_407: float
+               - sos_ok_16_501: float
+               - sos_ok_16_502: float
+               - sos_ok_16_503: float
+               - sos_ok_16_504: float
+               - sos_ok_16_505: float
+               - sos_ok_16_506: float
+               - sos_ok_16_507: float
+               - sos_ok_16_508: float
+               - sos_ok_16_509: float
+               - sos_ok_16_510: float
+               - sos_ok_16_511: float
+               - sos_ok_16_601: float
+               - sos_ok_16_602: float
+               - sos_ok_16_603: float
+               - sos_ok_16_604: float
+               - sos_ok_16_605: float
+               - sos_ok_16_606: float
+               - sos_ok_16_607: float
+               - sos_ok_16_608: float
+               - sos_ok_16_609: float
+               - sos_ok_16_610: float
+               - sos_ok_16_611: float
+               - sos_ok_16_612: float
+               - sos_ok_16_613: float
+               - sos_ok_16_701: float
+               - sos_ok_16_702: float
+               - sos_ok_16_703: float
+               - sos_ok_16_704: float
+               - sos_ok_16_705: float
+               - sos_ok_16_706: float
+               - sos_ok_16_707: float
+               - sos_ok_16_708: float
+               - sos_ok_16_709: float
+               - sos_ok_16_710: float
+               - sos_ok_16_711: float
+               - sos_ok_16_712: float
+               - sos_ok_16_713: float
+               - sos_ok_16_801: float
+               - sos_ok_16_800: float
+               - sos_ok_16_806: float
+               - sos_ok_16_807: float
+               - sos_ok_16_808: float
+               - sos_ok_16_809: float
+               - sos_ok_16_810: float
+               - sos_ok_16_811: float
+               - sos_ok_16_999: float
+
+
+     sos_okres_17:
+         path: sos_okres_17.csv
+         transposed: True 
+         fields:
+               - PERIOD: int
+               - sos_ok_17_100: float
+               - sos_ok_17_106: float
+               - sos_ok_17_107: float
+               - sos_ok_17_108: float
+               - sos_ok_17_201: float
+               - sos_ok_17_202: float
+               - sos_ok_17_203: float
+               - sos_ok_17_204: float
+               - sos_ok_17_205: float
+               - sos_ok_17_206: float
+               - sos_ok_17_207: float
+               - sos_ok_17_301: float
+               - sos_ok_17_302: float
+               - sos_ok_17_303: float
+               - sos_ok_17_304: float
+               - sos_ok_17_305: float
+               - sos_ok_17_306: float
+               - sos_ok_17_307: float
+               - sos_ok_17_308: float
+               - sos_ok_17_309: float
+               - sos_ok_17_401: float
+               - sos_ok_17_402: float
+               - sos_ok_17_403: float
+               - sos_ok_17_404: float
+               - sos_ok_17_405: float
+               - sos_ok_17_406: float
+               - sos_ok_17_407: float
+               - sos_ok_17_501: float
+               - sos_ok_17_502: float
+               - sos_ok_17_503: float
+               - sos_ok_17_504: float
+               - sos_ok_17_505: float
+               - sos_ok_17_506: float
+               - sos_ok_17_507: float
+               - sos_ok_17_508: float
+               - sos_ok_17_509: float
+               - sos_ok_17_510: float
+               - sos_ok_17_511: float
+               - sos_ok_17_601: float
+               - sos_ok_17_602: float
+               - sos_ok_17_603: float
+               - sos_ok_17_604: float
+               - sos_ok_17_605: float
+               - sos_ok_17_606: float
+               - sos_ok_17_607: float
+               - sos_ok_17_608: float
+               - sos_ok_17_609: float
+               - sos_ok_17_610: float
+               - sos_ok_17_611: float
+               - sos_ok_17_612: float
+               - sos_ok_17_613: float
+               - sos_ok_17_701: float
+               - sos_ok_17_702: float
+               - sos_ok_17_703: float
+               - sos_ok_17_704: float
+               - sos_ok_17_705: float
+               - sos_ok_17_706: float
+               - sos_ok_17_707: float
+               - sos_ok_17_708: float
+               - sos_ok_17_709: float
+               - sos_ok_17_710: float
+               - sos_ok_17_711: float
+               - sos_ok_17_712: float
+               - sos_ok_17_713: float
+               - sos_ok_17_801: float
+               - sos_ok_17_800: float
+               - sos_ok_17_806: float
+               - sos_ok_17_807: float
+               - sos_ok_17_808: float
+               - sos_ok_17_809: float
+               - sos_ok_17_810: float
+               - sos_ok_17_811: float
+               - sos_ok_17_999: float
+
+     sos_okres_18:
+         path: sos_okres_18.csv
+         transposed: True 
+         fields:
+               - PERIOD: int
+               - sos_ok_18_100: float
+               - sos_ok_18_106: float
+               - sos_ok_18_107: float
+               - sos_ok_18_108: float
+               - sos_ok_18_201: float
+               - sos_ok_18_202: float
+               - sos_ok_18_203: float
+               - sos_ok_18_204: float
+               - sos_ok_18_205: float
+               - sos_ok_18_206: float
+               - sos_ok_18_207: float
+               - sos_ok_18_301: float
+               - sos_ok_18_302: float
+               - sos_ok_18_303: float
+               - sos_ok_18_304: float
+               - sos_ok_18_305: float
+               - sos_ok_18_306: float
+               - sos_ok_18_307: float
+               - sos_ok_18_308: float
+               - sos_ok_18_309: float
+               - sos_ok_18_401: float
+               - sos_ok_18_402: float
+               - sos_ok_18_403: float
+               - sos_ok_18_404: float
+               - sos_ok_18_405: float
+               - sos_ok_18_406: float
+               - sos_ok_18_407: float
+               - sos_ok_18_501: float
+               - sos_ok_18_502: float
+               - sos_ok_18_503: float
+               - sos_ok_18_504: float
+               - sos_ok_18_505: float
+               - sos_ok_18_506: float
+               - sos_ok_18_507: float
+               - sos_ok_18_508: float
+               - sos_ok_18_509: float
+               - sos_ok_18_510: float
+               - sos_ok_18_511: float
+               - sos_ok_18_601: float
+               - sos_ok_18_602: float
+               - sos_ok_18_603: float
+               - sos_ok_18_604: float
+               - sos_ok_18_605: float
+               - sos_ok_18_606: float
+               - sos_ok_18_607: float
+               - sos_ok_18_608: float
+               - sos_ok_18_609: float
+               - sos_ok_18_610: float
+               - sos_ok_18_611: float
+               - sos_ok_18_612: float
+               - sos_ok_18_613: float
+               - sos_ok_18_701: float
+               - sos_ok_18_702: float
+               - sos_ok_18_703: float
+               - sos_ok_18_704: float
+               - sos_ok_18_705: float
+               - sos_ok_18_706: float
+               - sos_ok_18_707: float
+               - sos_ok_18_708: float
+               - sos_ok_18_709: float
+               - sos_ok_18_710: float
+               - sos_ok_18_711: float
+               - sos_ok_18_712: float
+               - sos_ok_18_713: float
+               - sos_ok_18_801: float
+               - sos_ok_18_800: float
+               - sos_ok_18_806: float
+               - sos_ok_18_807: float
+               - sos_ok_18_808: float
+               - sos_ok_18_809: float
+               - sos_ok_18_810: float
+               - sos_ok_18_811: float
+               - sos_ok_18_999: float
+
+
+     sos_okres_19:
+         path: sos_okres_19.csv
+         transposed: True 
+         fields:
+               - PERIOD: int
+               - sos_ok_19_100: float
+               - sos_ok_19_106: float
+               - sos_ok_19_107: float
+               - sos_ok_19_108: float
+               - sos_ok_19_201: float
+               - sos_ok_19_202: float
+               - sos_ok_19_203: float
+               - sos_ok_19_204: float
+               - sos_ok_19_205: float
+               - sos_ok_19_206: float
+               - sos_ok_19_207: float
+               - sos_ok_19_301: float
+               - sos_ok_19_302: float
+               - sos_ok_19_303: float
+               - sos_ok_19_304: float
+               - sos_ok_19_305: float
+               - sos_ok_19_306: float
+               - sos_ok_19_307: float
+               - sos_ok_19_308: float
+               - sos_ok_19_309: float
+               - sos_ok_19_401: float
+               - sos_ok_19_402: float
+               - sos_ok_19_403: float
+               - sos_ok_19_404: float
+               - sos_ok_19_405: float
+               - sos_ok_19_406: float
+               - sos_ok_19_407: float
+               - sos_ok_19_501: float
+               - sos_ok_19_502: float
+               - sos_ok_19_503: float
+               - sos_ok_19_504: float
+               - sos_ok_19_505: float
+               - sos_ok_19_506: float
+               - sos_ok_19_507: float
+               - sos_ok_19_508: float
+               - sos_ok_19_509: float
+               - sos_ok_19_510: float
+               - sos_ok_19_511: float
+               - sos_ok_19_601: float
+               - sos_ok_19_602: float
+               - sos_ok_19_603: float
+               - sos_ok_19_604: float
+               - sos_ok_19_605: float
+               - sos_ok_19_606: float
+               - sos_ok_19_607: float
+               - sos_ok_19_608: float
+               - sos_ok_19_609: float
+               - sos_ok_19_610: float
+               - sos_ok_19_611: float
+               - sos_ok_19_612: float
+               - sos_ok_19_613: float
+               - sos_ok_19_701: float
+               - sos_ok_19_702: float
+               - sos_ok_19_703: float
+               - sos_ok_19_704: float
+               - sos_ok_19_705: float
+               - sos_ok_19_706: float
+               - sos_ok_19_707: float
+               - sos_ok_19_708: float
+               - sos_ok_19_709: float
+               - sos_ok_19_710: float
+               - sos_ok_19_711: float
+               - sos_ok_19_712: float
+               - sos_ok_19_713: float
+               - sos_ok_19_801: float
+               - sos_ok_19_800: float
+               - sos_ok_19_806: float
+               - sos_ok_19_807: float
+               - sos_ok_19_808: float
+               - sos_ok_19_809: float
+               - sos_ok_19_810: float
+               - sos_ok_19_811: float
+               - sos_ok_19_999: float
+               
+           
+entities: 
+     person:
+         macros:
+            mob_prista_101: mobilita_pristahovani.mob_pri_101[period]
+            mob_prista_102: mobilita_pristahovani.mob_pri_102[period]
+            mob_prista_103: mobilita_pristahovani.mob_pri_103[period]
+            mob_prista_104: mobilita_pristahovani.mob_pri_104[period]
+            mob_prista_105: mobilita_pristahovani.mob_pri_105[period]
+            mob_prista_106: mobilita_pristahovani.mob_pri_106[period]
+            mob_prista_107: mobilita_pristahovani.mob_pri_107[period]
+            mob_prista_108: mobilita_pristahovani.mob_pri_108[period]
+            mob_prista_201: mobilita_pristahovani.mob_pri_201[period]
+            mob_prista_202: mobilita_pristahovani.mob_pri_202[period]
+            mob_prista_203: mobilita_pristahovani.mob_pri_203[period]
+            mob_prista_204: mobilita_pristahovani.mob_pri_204[period]
+            mob_prista_205: mobilita_pristahovani.mob_pri_205[period]
+            mob_prista_206: mobilita_pristahovani.mob_pri_206[period]
+            mob_prista_207: mobilita_pristahovani.mob_pri_207[period]
+            mob_prista_301: mobilita_pristahovani.mob_pri_301[period]
+            mob_prista_302: mobilita_pristahovani.mob_pri_302[period]
+            mob_prista_303: mobilita_pristahovani.mob_pri_303[period]
+            mob_prista_304: mobilita_pristahovani.mob_pri_304[period]
+            mob_prista_305: mobilita_pristahovani.mob_pri_305[period]
+            mob_prista_306: mobilita_pristahovani.mob_pri_306[period]
+            mob_prista_307: mobilita_pristahovani.mob_pri_307[period]
+            mob_prista_308: mobilita_pristahovani.mob_pri_308[period]
+            mob_prista_309: mobilita_pristahovani.mob_pri_309[period]
+            mob_prista_401: mobilita_pristahovani.mob_pri_401[period]
+            mob_prista_402: mobilita_pristahovani.mob_pri_402[period]
+            mob_prista_403: mobilita_pristahovani.mob_pri_403[period]
+            mob_prista_404: mobilita_pristahovani.mob_pri_404[period]
+            mob_prista_405: mobilita_pristahovani.mob_pri_405[period]
+            mob_prista_406: mobilita_pristahovani.mob_pri_406[period]
+            mob_prista_407: mobilita_pristahovani.mob_pri_407[period]
+            mob_prista_501: mobilita_pristahovani.mob_pri_501[period]
+            mob_prista_502: mobilita_pristahovani.mob_pri_502[period]
+            mob_prista_503: mobilita_pristahovani.mob_pri_503[period]
+            mob_prista_504: mobilita_pristahovani.mob_pri_504[period]
+            mob_prista_505: mobilita_pristahovani.mob_pri_505[period]
+            mob_prista_506: mobilita_pristahovani.mob_pri_506[period]
+            mob_prista_507: mobilita_pristahovani.mob_pri_507[period]
+            mob_prista_508: mobilita_pristahovani.mob_pri_508[period]
+            mob_prista_509: mobilita_pristahovani.mob_pri_509[period]
+            mob_prista_510: mobilita_pristahovani.mob_pri_510[period]
+            mob_prista_511: mobilita_pristahovani.mob_pri_511[period]
+            mob_prista_601: mobilita_pristahovani.mob_pri_601[period]
+            mob_prista_602: mobilita_pristahovani.mob_pri_602[period]
+            mob_prista_603: mobilita_pristahovani.mob_pri_603[period]
+            mob_prista_604: mobilita_pristahovani.mob_pri_604[period]
+            mob_prista_605: mobilita_pristahovani.mob_pri_605[period]
+            mob_prista_606: mobilita_pristahovani.mob_pri_606[period]
+            mob_prista_607: mobilita_pristahovani.mob_pri_607[period]
+            mob_prista_608: mobilita_pristahovani.mob_pri_608[period]
+            mob_prista_609: mobilita_pristahovani.mob_pri_609[period]
+            mob_prista_610: mobilita_pristahovani.mob_pri_610[period]
+            mob_prista_611: mobilita_pristahovani.mob_pri_611[period]
+            mob_prista_612: mobilita_pristahovani.mob_pri_612[period]
+            mob_prista_613: mobilita_pristahovani.mob_pri_613[period]
+            mob_prista_701: mobilita_pristahovani.mob_pri_701[period]
+            mob_prista_702: mobilita_pristahovani.mob_pri_702[period]
+            mob_prista_703: mobilita_pristahovani.mob_pri_703[period]
+            mob_prista_704: mobilita_pristahovani.mob_pri_704[period]
+            mob_prista_705: mobilita_pristahovani.mob_pri_705[period]
+            mob_prista_706: mobilita_pristahovani.mob_pri_706[period]
+            mob_prista_707: mobilita_pristahovani.mob_pri_707[period]
+            mob_prista_708: mobilita_pristahovani.mob_pri_708[period]
+            mob_prista_709: mobilita_pristahovani.mob_pri_709[period]
+            mob_prista_710: mobilita_pristahovani.mob_pri_710[period]
+            mob_prista_711: mobilita_pristahovani.mob_pri_711[period]
+            mob_prista_712: mobilita_pristahovani.mob_pri_712[period]
+            mob_prista_713: mobilita_pristahovani.mob_pri_713[period]
+            mob_prista_801: mobilita_pristahovani.mob_pri_801[period]
+            mob_prista_802: mobilita_pristahovani.mob_pri_802[period]
+            mob_prista_803: mobilita_pristahovani.mob_pri_803[period]
+            mob_prista_804: mobilita_pristahovani.mob_pri_804[period]
+            mob_prista_805: mobilita_pristahovani.mob_pri_805[period]
+            mob_prista_806: mobilita_pristahovani.mob_pri_806[period]
+            mob_prista_807: mobilita_pristahovani.mob_pri_807[period]
+            mob_prista_808: mobilita_pristahovani.mob_pri_808[period]
+            mob_prista_809: mobilita_pristahovani.mob_pri_809[period]
+            mob_prista_810: mobilita_pristahovani.mob_pri_810[period]
+            mob_prista_811: mobilita_pristahovani.mob_pri_811[period]
+            mob_prista_999: mobilita_pristahovani.mob_pri_999[period]
+            
+            mob_prista_zah_101: mobilita_pristahovani_zah.mob_zah_101[period]
+            mob_prista_zah_102: mobilita_pristahovani_zah.mob_zah_102[period]
+            mob_prista_zah_103: mobilita_pristahovani_zah.mob_zah_103[period]
+            mob_prista_zah_104: mobilita_pristahovani_zah.mob_zah_104[period]
+            mob_prista_zah_105: mobilita_pristahovani_zah.mob_zah_105[period]
+            mob_prista_zah_106: mobilita_pristahovani_zah.mob_zah_106[period]
+            mob_prista_zah_107: mobilita_pristahovani_zah.mob_zah_107[period]
+            mob_prista_zah_108: mobilita_pristahovani_zah.mob_zah_108[period]
+            mob_prista_zah_201: mobilita_pristahovani_zah.mob_zah_201[period]
+            mob_prista_zah_202: mobilita_pristahovani_zah.mob_zah_202[period]
+            mob_prista_zah_203: mobilita_pristahovani_zah.mob_zah_203[period]
+            mob_prista_zah_204: mobilita_pristahovani_zah.mob_zah_204[period]
+            mob_prista_zah_205: mobilita_pristahovani_zah.mob_zah_205[period]
+            mob_prista_zah_206: mobilita_pristahovani_zah.mob_zah_206[period]
+            mob_prista_zah_207: mobilita_pristahovani_zah.mob_zah_207[period]
+            mob_prista_zah_301: mobilita_pristahovani_zah.mob_zah_301[period]
+            mob_prista_zah_302: mobilita_pristahovani_zah.mob_zah_302[period]
+            mob_prista_zah_303: mobilita_pristahovani_zah.mob_zah_303[period]
+            mob_prista_zah_304: mobilita_pristahovani_zah.mob_zah_304[period]
+            mob_prista_zah_305: mobilita_pristahovani_zah.mob_zah_305[period]
+            mob_prista_zah_306: mobilita_pristahovani_zah.mob_zah_306[period]
+            mob_prista_zah_307: mobilita_pristahovani_zah.mob_zah_307[period]
+            mob_prista_zah_308: mobilita_pristahovani_zah.mob_zah_308[period]
+            mob_prista_zah_309: mobilita_pristahovani_zah.mob_zah_309[period]
+            mob_prista_zah_401: mobilita_pristahovani_zah.mob_zah_401[period]
+            mob_prista_zah_402: mobilita_pristahovani_zah.mob_zah_402[period]
+            mob_prista_zah_403: mobilita_pristahovani_zah.mob_zah_403[period]
+            mob_prista_zah_404: mobilita_pristahovani_zah.mob_zah_404[period]
+            mob_prista_zah_405: mobilita_pristahovani_zah.mob_zah_405[period]
+            mob_prista_zah_406: mobilita_pristahovani_zah.mob_zah_406[period]
+            mob_prista_zah_407: mobilita_pristahovani_zah.mob_zah_407[period]
+            mob_prista_zah_501: mobilita_pristahovani_zah.mob_zah_501[period]
+            mob_prista_zah_502: mobilita_pristahovani_zah.mob_zah_502[period]
+            mob_prista_zah_503: mobilita_pristahovani_zah.mob_zah_503[period]
+            mob_prista_zah_504: mobilita_pristahovani_zah.mob_zah_504[period]
+            mob_prista_zah_505: mobilita_pristahovani_zah.mob_zah_505[period]
+            mob_prista_zah_506: mobilita_pristahovani_zah.mob_zah_506[period]
+            mob_prista_zah_507: mobilita_pristahovani_zah.mob_zah_507[period]
+            mob_prista_zah_508: mobilita_pristahovani_zah.mob_zah_508[period]
+            mob_prista_zah_509: mobilita_pristahovani_zah.mob_zah_509[period]
+            mob_prista_zah_510: mobilita_pristahovani_zah.mob_zah_510[period]
+            mob_prista_zah_511: mobilita_pristahovani_zah.mob_zah_511[period]
+            mob_prista_zah_601: mobilita_pristahovani_zah.mob_zah_601[period]
+            mob_prista_zah_602: mobilita_pristahovani_zah.mob_zah_602[period]
+            mob_prista_zah_603: mobilita_pristahovani_zah.mob_zah_603[period]
+            mob_prista_zah_604: mobilita_pristahovani_zah.mob_zah_604[period]
+            mob_prista_zah_605: mobilita_pristahovani_zah.mob_zah_605[period]
+            mob_prista_zah_606: mobilita_pristahovani_zah.mob_zah_606[period]
+            mob_prista_zah_607: mobilita_pristahovani_zah.mob_zah_607[period]
+            mob_prista_zah_608: mobilita_pristahovani_zah.mob_zah_608[period]
+            mob_prista_zah_609: mobilita_pristahovani_zah.mob_zah_609[period]
+            mob_prista_zah_610: mobilita_pristahovani_zah.mob_zah_610[period]
+            mob_prista_zah_611: mobilita_pristahovani_zah.mob_zah_611[period]
+            mob_prista_zah_612: mobilita_pristahovani_zah.mob_zah_612[period]
+            mob_prista_zah_613: mobilita_pristahovani_zah.mob_zah_613[period]
+            mob_prista_zah_701: mobilita_pristahovani_zah.mob_zah_701[period]
+            mob_prista_zah_702: mobilita_pristahovani_zah.mob_zah_702[period]
+            mob_prista_zah_703: mobilita_pristahovani_zah.mob_zah_703[period]
+            mob_prista_zah_704: mobilita_pristahovani_zah.mob_zah_704[period]
+            mob_prista_zah_705: mobilita_pristahovani_zah.mob_zah_705[period]
+            mob_prista_zah_706: mobilita_pristahovani_zah.mob_zah_706[period]
+            mob_prista_zah_707: mobilita_pristahovani_zah.mob_zah_707[period]
+            mob_prista_zah_708: mobilita_pristahovani_zah.mob_zah_708[period]
+            mob_prista_zah_709: mobilita_pristahovani_zah.mob_zah_709[period]
+            mob_prista_zah_710: mobilita_pristahovani_zah.mob_zah_710[period]
+            mob_prista_zah_711: mobilita_pristahovani_zah.mob_zah_711[period]
+            mob_prista_zah_712: mobilita_pristahovani_zah.mob_zah_712[period]
+            mob_prista_zah_713: mobilita_pristahovani_zah.mob_zah_713[period]
+            mob_prista_zah_801: mobilita_pristahovani_zah.mob_zah_801[period]
+            mob_prista_zah_802: mobilita_pristahovani_zah.mob_zah_802[period]
+            mob_prista_zah_803: mobilita_pristahovani_zah.mob_zah_803[period]
+            mob_prista_zah_804: mobilita_pristahovani_zah.mob_zah_804[period]
+            mob_prista_zah_805: mobilita_pristahovani_zah.mob_zah_805[period]
+            mob_prista_zah_806: mobilita_pristahovani_zah.mob_zah_806[period]
+            mob_prista_zah_807: mobilita_pristahovani_zah.mob_zah_807[period]
+            mob_prista_zah_808: mobilita_pristahovani_zah.mob_zah_808[period]
+            mob_prista_zah_809: mobilita_pristahovani_zah.mob_zah_809[period]
+            mob_prista_zah_810: mobilita_pristahovani_zah.mob_zah_810[period]
+            mob_prista_zah_811: mobilita_pristahovani_zah.mob_zah_811[period]
+
+            GF0: fieldtable.GF0[period]
+            GF1: fieldtable.GF1[period]
+            GF2: fieldtable.GF2[period]
+            GF3: fieldtable.GF3[period]
+            GF4: fieldtable.GF4[period]
+            GF5: fieldtable.GF5[period]
+            GF6: fieldtable.GF6[period]
+            GF7: fieldtable.GF7[period]
+            GF8: fieldtable.GF8[period]
+            GF9: fieldtable.GF9[period]
+            GF10: fieldtable.GF10[period]
+            OF0: fieldtable.OF0[period]
+            OF1: fieldtable.OF1[period]
+            OF2: fieldtable.OF2[period]
+            OF3: fieldtable.OF3[period]
+            OF4: fieldtable.OF4[period]
+            OF5: fieldtable.OF5[period]
+            OF6: fieldtable.OF6[period]
+            OF7: fieldtable.OF7[period]
+            OF8: fieldtable.OF8[period]
+            OF9: fieldtable.OF9[period]
+            OF10: fieldtable.OF10[period]
+            KF0: fieldtable.KF0[period]
+            KF1: fieldtable.KF1[period]
+            KF2: fieldtable.KF2[period]
+            KF3: fieldtable.KF3[period]
+            KF4: fieldtable.KF4[period]
+            KF5: fieldtable.KF5[period]
+            KF6: fieldtable.KF6[period]
+            KF7: fieldtable.KF7[period]
+            KF8: fieldtable.KF8[period]
+            KF9: fieldtable.KF9[period]
+            KF10: fieldtable.KF10[period]
+            IF0: fieldtable.IF0[period]
+            IF1: fieldtable.IF1[period]
+            IF2: fieldtable.IF2[period]
+            IF3: fieldtable.IF3[period]
+            IF4: fieldtable.IF4[period]
+            IF5: fieldtable.IF5[period]
+            IF6: fieldtable.IF6[period]
+            IF7: fieldtable.IF7[period]
+            IF8: fieldtable.IF8[period]
+            IF9: fieldtable.IF9[period]
+            IF10: fieldtable.IF10[period]            
+            VF0: fieldtable.VF0[period]
+            VF1: fieldtable.VF1[period]
+            VF2: fieldtable.VF2[period]
+            VF3: fieldtable.VF3[period]
+            VF4: fieldtable.VF4[period]
+            VF5: fieldtable.VF5[period]
+            VF6: fieldtable.VF6[period]
+            VF7: fieldtable.VF7[period]
+            VF8: fieldtable.VF8[period]
+            VF9: fieldtable.VF9[period]
+            VF10: fieldtable.VF10[period] 
+            DF0: fieldtable.DF0[period]
+            DF1: fieldtable.DF1[period]
+            DF2: fieldtable.DF2[period]
+            DF3: fieldtable.DF3[period]
+            DF4: fieldtable.DF4[period]
+            DF5: fieldtable.DF5[period]
+            DF6: fieldtable.DF6[period]
+            DF7: fieldtable.DF7[period]
+            DF8: fieldtable.DF8[period]
+            DF9: fieldtable.DF9[period]
+            DF10: fieldtable.DF10[period] 
+               
+               
+            sos_o_15_100: sos_okres_15.sos_ok_15_100[period]
+            sos_o_15_106: sos_okres_15.sos_ok_15_106[period]
+            sos_o_15_107: sos_okres_15.sos_ok_15_107[period]
+            sos_o_15_108: sos_okres_15.sos_ok_15_108[period]
+            sos_o_15_201: sos_okres_15.sos_ok_15_201[period]
+            sos_o_15_202: sos_okres_15.sos_ok_15_202[period]
+            sos_o_15_203: sos_okres_15.sos_ok_15_203[period]
+            sos_o_15_204: sos_okres_15.sos_ok_15_204[period]
+            sos_o_15_205: sos_okres_15.sos_ok_15_205[period]
+            sos_o_15_206: sos_okres_15.sos_ok_15_206[period]
+            sos_o_15_207: sos_okres_15.sos_ok_15_207[period]
+            sos_o_15_301: sos_okres_15.sos_ok_15_301[period]
+            sos_o_15_302: sos_okres_15.sos_ok_15_302[period]
+            sos_o_15_303: sos_okres_15.sos_ok_15_303[period]
+            sos_o_15_304: sos_okres_15.sos_ok_15_304[period]
+            sos_o_15_305: sos_okres_15.sos_ok_15_305[period]
+            sos_o_15_306: sos_okres_15.sos_ok_15_306[period]
+            sos_o_15_307: sos_okres_15.sos_ok_15_307[period]
+            sos_o_15_308: sos_okres_15.sos_ok_15_308[period]
+            sos_o_15_309: sos_okres_15.sos_ok_15_309[period]
+            sos_o_15_401: sos_okres_15.sos_ok_15_401[period]
+            sos_o_15_402: sos_okres_15.sos_ok_15_402[period]
+            sos_o_15_403: sos_okres_15.sos_ok_15_403[period]
+            sos_o_15_404: sos_okres_15.sos_ok_15_404[period]
+            sos_o_15_405: sos_okres_15.sos_ok_15_405[period]
+            sos_o_15_406: sos_okres_15.sos_ok_15_406[period]
+            sos_o_15_407: sos_okres_15.sos_ok_15_407[period]
+            sos_o_15_501: sos_okres_15.sos_ok_15_501[period]
+            sos_o_15_502: sos_okres_15.sos_ok_15_502[period]
+            sos_o_15_503: sos_okres_15.sos_ok_15_503[period]
+            sos_o_15_504: sos_okres_15.sos_ok_15_504[period]
+            sos_o_15_505: sos_okres_15.sos_ok_15_505[period]
+            sos_o_15_506: sos_okres_15.sos_ok_15_506[period]
+            sos_o_15_507: sos_okres_15.sos_ok_15_507[period]
+            sos_o_15_508: sos_okres_15.sos_ok_15_508[period]
+            sos_o_15_509: sos_okres_15.sos_ok_15_509[period]
+            sos_o_15_510: sos_okres_15.sos_ok_15_510[period]
+            sos_o_15_511: sos_okres_15.sos_ok_15_511[period]
+            sos_o_15_601: sos_okres_15.sos_ok_15_601[period]
+            sos_o_15_602: sos_okres_15.sos_ok_15_602[period]
+            sos_o_15_603: sos_okres_15.sos_ok_15_603[period]
+            sos_o_15_604: sos_okres_15.sos_ok_15_604[period]
+            sos_o_15_605: sos_okres_15.sos_ok_15_605[period]
+            sos_o_15_606: sos_okres_15.sos_ok_15_606[period]
+            sos_o_15_607: sos_okres_15.sos_ok_15_607[period]
+            sos_o_15_608: sos_okres_15.sos_ok_15_608[period]
+            sos_o_15_609: sos_okres_15.sos_ok_15_609[period]
+            sos_o_15_610: sos_okres_15.sos_ok_15_610[period]
+            sos_o_15_611: sos_okres_15.sos_ok_15_611[period]
+            sos_o_15_612: sos_okres_15.sos_ok_15_612[period]
+            sos_o_15_613: sos_okres_15.sos_ok_15_613[period]
+            sos_o_15_701: sos_okres_15.sos_ok_15_701[period]
+            sos_o_15_702: sos_okres_15.sos_ok_15_702[period]
+            sos_o_15_703: sos_okres_15.sos_ok_15_703[period]
+            sos_o_15_704: sos_okres_15.sos_ok_15_704[period]
+            sos_o_15_705: sos_okres_15.sos_ok_15_705[period]
+            sos_o_15_706: sos_okres_15.sos_ok_15_706[period]
+            sos_o_15_707: sos_okres_15.sos_ok_15_707[period]
+            sos_o_15_708: sos_okres_15.sos_ok_15_708[period]
+            sos_o_15_709: sos_okres_15.sos_ok_15_709[period]
+            sos_o_15_710: sos_okres_15.sos_ok_15_710[period]
+            sos_o_15_711: sos_okres_15.sos_ok_15_711[period]
+            sos_o_15_712: sos_okres_15.sos_ok_15_712[period]
+            sos_o_15_713: sos_okres_15.sos_ok_15_713[period]
+            sos_o_15_801: sos_okres_15.sos_ok_15_801[period]
+            sos_o_15_800: sos_okres_15.sos_ok_15_800[period]
+            sos_o_15_806: sos_okres_15.sos_ok_15_806[period]
+            sos_o_15_807: sos_okres_15.sos_ok_15_807[period]
+            sos_o_15_808: sos_okres_15.sos_ok_15_808[period]
+            sos_o_15_809: sos_okres_15.sos_ok_15_809[period]
+            sos_o_15_810: sos_okres_15.sos_ok_15_810[period]
+            sos_o_15_811: sos_okres_15.sos_ok_15_811[period]              
+
+            sos_o_16_100: sos_okres_16.sos_ok_16_100[period]
+            sos_o_16_106: sos_okres_16.sos_ok_16_106[period]
+            sos_o_16_107: sos_okres_16.sos_ok_16_107[period]
+            sos_o_16_108: sos_okres_16.sos_ok_16_108[period]
+            sos_o_16_201: sos_okres_16.sos_ok_16_201[period]
+            sos_o_16_202: sos_okres_16.sos_ok_16_202[period]
+            sos_o_16_203: sos_okres_16.sos_ok_16_203[period]
+            sos_o_16_204: sos_okres_16.sos_ok_16_204[period]
+            sos_o_16_205: sos_okres_16.sos_ok_16_205[period]
+            sos_o_16_206: sos_okres_16.sos_ok_16_206[period]
+            sos_o_16_207: sos_okres_16.sos_ok_16_207[period]
+            sos_o_16_301: sos_okres_16.sos_ok_16_301[period]
+            sos_o_16_302: sos_okres_16.sos_ok_16_302[period]
+            sos_o_16_303: sos_okres_16.sos_ok_16_303[period]
+            sos_o_16_304: sos_okres_16.sos_ok_16_304[period]
+            sos_o_16_305: sos_okres_16.sos_ok_16_305[period]
+            sos_o_16_306: sos_okres_16.sos_ok_16_306[period]
+            sos_o_16_307: sos_okres_16.sos_ok_16_307[period]
+            sos_o_16_308: sos_okres_16.sos_ok_16_308[period]
+            sos_o_16_309: sos_okres_16.sos_ok_16_309[period]
+            sos_o_16_401: sos_okres_16.sos_ok_16_401[period]
+            sos_o_16_402: sos_okres_16.sos_ok_16_402[period]
+            sos_o_16_403: sos_okres_16.sos_ok_16_403[period]
+            sos_o_16_404: sos_okres_16.sos_ok_16_404[period]
+            sos_o_16_405: sos_okres_16.sos_ok_16_405[period]
+            sos_o_16_406: sos_okres_16.sos_ok_16_406[period]
+            sos_o_16_407: sos_okres_16.sos_ok_16_407[period]
+            sos_o_16_501: sos_okres_16.sos_ok_16_501[period]
+            sos_o_16_502: sos_okres_16.sos_ok_16_502[period]
+            sos_o_16_503: sos_okres_16.sos_ok_16_503[period]
+            sos_o_16_504: sos_okres_16.sos_ok_16_504[period]
+            sos_o_16_505: sos_okres_16.sos_ok_16_505[period]
+            sos_o_16_506: sos_okres_16.sos_ok_16_506[period]
+            sos_o_16_507: sos_okres_16.sos_ok_16_507[period]
+            sos_o_16_508: sos_okres_16.sos_ok_16_508[period]
+            sos_o_16_509: sos_okres_16.sos_ok_16_509[period]
+            sos_o_16_510: sos_okres_16.sos_ok_16_510[period]
+            sos_o_16_511: sos_okres_16.sos_ok_16_511[period]
+            sos_o_16_601: sos_okres_16.sos_ok_16_601[period]
+            sos_o_16_602: sos_okres_16.sos_ok_16_602[period]
+            sos_o_16_603: sos_okres_16.sos_ok_16_603[period]
+            sos_o_16_604: sos_okres_16.sos_ok_16_604[period]
+            sos_o_16_605: sos_okres_16.sos_ok_16_605[period]
+            sos_o_16_606: sos_okres_16.sos_ok_16_606[period]
+            sos_o_16_607: sos_okres_16.sos_ok_16_607[period]
+            sos_o_16_608: sos_okres_16.sos_ok_16_608[period]
+            sos_o_16_609: sos_okres_16.sos_ok_16_609[period]
+            sos_o_16_610: sos_okres_16.sos_ok_16_610[period]
+            sos_o_16_611: sos_okres_16.sos_ok_16_611[period]
+            sos_o_16_612: sos_okres_16.sos_ok_16_612[period]
+            sos_o_16_613: sos_okres_16.sos_ok_16_613[period]
+            sos_o_16_701: sos_okres_16.sos_ok_16_701[period]
+            sos_o_16_702: sos_okres_16.sos_ok_16_702[period]
+            sos_o_16_703: sos_okres_16.sos_ok_16_703[period]
+            sos_o_16_704: sos_okres_16.sos_ok_16_704[period]
+            sos_o_16_705: sos_okres_16.sos_ok_16_705[period]
+            sos_o_16_706: sos_okres_16.sos_ok_16_706[period]
+            sos_o_16_707: sos_okres_16.sos_ok_16_707[period]
+            sos_o_16_708: sos_okres_16.sos_ok_16_708[period]
+            sos_o_16_709: sos_okres_16.sos_ok_16_709[period]
+            sos_o_16_710: sos_okres_16.sos_ok_16_710[period]
+            sos_o_16_711: sos_okres_16.sos_ok_16_711[period]
+            sos_o_16_712: sos_okres_16.sos_ok_16_712[period]
+            sos_o_16_713: sos_okres_16.sos_ok_16_713[period]
+            sos_o_16_801: sos_okres_16.sos_ok_16_801[period]
+            sos_o_16_800: sos_okres_16.sos_ok_16_800[period]
+            sos_o_16_806: sos_okres_16.sos_ok_16_806[period]
+            sos_o_16_807: sos_okres_16.sos_ok_16_807[period]
+            sos_o_16_808: sos_okres_16.sos_ok_16_808[period]
+            sos_o_16_809: sos_okres_16.sos_ok_16_809[period]
+            sos_o_16_810: sos_okres_16.sos_ok_16_810[period]
+            sos_o_16_811: sos_okres_16.sos_ok_16_811[period]                     
+            
+            sos_o_17_100: sos_okres_17.sos_ok_17_100[period]
+            sos_o_17_106: sos_okres_17.sos_ok_17_106[period]
+            sos_o_17_107: sos_okres_17.sos_ok_17_107[period]
+            sos_o_17_108: sos_okres_17.sos_ok_17_108[period]
+            sos_o_17_201: sos_okres_17.sos_ok_17_201[period]
+            sos_o_17_202: sos_okres_17.sos_ok_17_202[period]
+            sos_o_17_203: sos_okres_17.sos_ok_17_203[period]
+            sos_o_17_204: sos_okres_17.sos_ok_17_204[period]
+            sos_o_17_205: sos_okres_17.sos_ok_17_205[period]
+            sos_o_17_206: sos_okres_17.sos_ok_17_206[period]
+            sos_o_17_207: sos_okres_17.sos_ok_17_207[period]
+            sos_o_17_301: sos_okres_17.sos_ok_17_301[period]
+            sos_o_17_302: sos_okres_17.sos_ok_17_302[period]
+            sos_o_17_303: sos_okres_17.sos_ok_17_303[period]
+            sos_o_17_304: sos_okres_17.sos_ok_17_304[period]
+            sos_o_17_305: sos_okres_17.sos_ok_17_305[period]
+            sos_o_17_306: sos_okres_17.sos_ok_17_306[period]
+            sos_o_17_307: sos_okres_17.sos_ok_17_307[period]
+            sos_o_17_308: sos_okres_17.sos_ok_17_308[period]
+            sos_o_17_309: sos_okres_17.sos_ok_17_309[period]
+            sos_o_17_401: sos_okres_17.sos_ok_17_401[period]
+            sos_o_17_402: sos_okres_17.sos_ok_17_402[period]
+            sos_o_17_403: sos_okres_17.sos_ok_17_403[period]
+            sos_o_17_404: sos_okres_17.sos_ok_17_404[period]
+            sos_o_17_405: sos_okres_17.sos_ok_17_405[period]
+            sos_o_17_406: sos_okres_17.sos_ok_17_406[period]
+            sos_o_17_407: sos_okres_17.sos_ok_17_407[period]
+            sos_o_17_501: sos_okres_17.sos_ok_17_501[period]
+            sos_o_17_502: sos_okres_17.sos_ok_17_502[period]
+            sos_o_17_503: sos_okres_17.sos_ok_17_503[period]
+            sos_o_17_504: sos_okres_17.sos_ok_17_504[period]
+            sos_o_17_505: sos_okres_17.sos_ok_17_505[period]
+            sos_o_17_506: sos_okres_17.sos_ok_17_506[period]
+            sos_o_17_507: sos_okres_17.sos_ok_17_507[period]
+            sos_o_17_508: sos_okres_17.sos_ok_17_508[period]
+            sos_o_17_509: sos_okres_17.sos_ok_17_509[period]
+            sos_o_17_510: sos_okres_17.sos_ok_17_510[period]
+            sos_o_17_511: sos_okres_17.sos_ok_17_511[period]
+            sos_o_17_601: sos_okres_17.sos_ok_17_601[period]
+            sos_o_17_602: sos_okres_17.sos_ok_17_602[period]
+            sos_o_17_603: sos_okres_17.sos_ok_17_603[period]
+            sos_o_17_604: sos_okres_17.sos_ok_17_604[period]
+            sos_o_17_605: sos_okres_17.sos_ok_17_605[period]
+            sos_o_17_606: sos_okres_17.sos_ok_17_606[period]
+            sos_o_17_607: sos_okres_17.sos_ok_17_607[period]
+            sos_o_17_608: sos_okres_17.sos_ok_17_608[period]
+            sos_o_17_609: sos_okres_17.sos_ok_17_609[period]
+            sos_o_17_610: sos_okres_17.sos_ok_17_610[period]
+            sos_o_17_611: sos_okres_17.sos_ok_17_611[period]
+            sos_o_17_612: sos_okres_17.sos_ok_17_612[period]
+            sos_o_17_613: sos_okres_17.sos_ok_17_613[period]
+            sos_o_17_701: sos_okres_17.sos_ok_17_701[period]
+            sos_o_17_702: sos_okres_17.sos_ok_17_702[period]
+            sos_o_17_703: sos_okres_17.sos_ok_17_703[period]
+            sos_o_17_704: sos_okres_17.sos_ok_17_704[period]
+            sos_o_17_705: sos_okres_17.sos_ok_17_705[period]
+            sos_o_17_706: sos_okres_17.sos_ok_17_706[period]
+            sos_o_17_707: sos_okres_17.sos_ok_17_707[period]
+            sos_o_17_708: sos_okres_17.sos_ok_17_708[period]
+            sos_o_17_709: sos_okres_17.sos_ok_17_709[period]
+            sos_o_17_710: sos_okres_17.sos_ok_17_710[period]
+            sos_o_17_711: sos_okres_17.sos_ok_17_711[period]
+            sos_o_17_712: sos_okres_17.sos_ok_17_712[period]
+            sos_o_17_713: sos_okres_17.sos_ok_17_713[period]
+            sos_o_17_801: sos_okres_17.sos_ok_17_801[period]
+            sos_o_17_800: sos_okres_17.sos_ok_17_800[period]
+            sos_o_17_806: sos_okres_17.sos_ok_17_806[period]
+            sos_o_17_807: sos_okres_17.sos_ok_17_807[period]
+            sos_o_17_808: sos_okres_17.sos_ok_17_808[period]
+            sos_o_17_809: sos_okres_17.sos_ok_17_809[period]
+            sos_o_17_810: sos_okres_17.sos_ok_17_810[period]
+            sos_o_17_811: sos_okres_17.sos_ok_17_811[period]                     
+            
+            sos_o_18_100: sos_okres_18.sos_ok_18_100[period]
+            sos_o_18_106: sos_okres_18.sos_ok_18_106[period]
+            sos_o_18_107: sos_okres_18.sos_ok_18_107[period]
+            sos_o_18_108: sos_okres_18.sos_ok_18_108[period]
+            sos_o_18_201: sos_okres_18.sos_ok_18_201[period]
+            sos_o_18_202: sos_okres_18.sos_ok_18_202[period]
+            sos_o_18_203: sos_okres_18.sos_ok_18_203[period]
+            sos_o_18_204: sos_okres_18.sos_ok_18_204[period]
+            sos_o_18_205: sos_okres_18.sos_ok_18_205[period]
+            sos_o_18_206: sos_okres_18.sos_ok_18_206[period]
+            sos_o_18_207: sos_okres_18.sos_ok_18_207[period]
+            sos_o_18_301: sos_okres_18.sos_ok_18_301[period]
+            sos_o_18_302: sos_okres_18.sos_ok_18_302[period]
+            sos_o_18_303: sos_okres_18.sos_ok_18_303[period]
+            sos_o_18_304: sos_okres_18.sos_ok_18_304[period]
+            sos_o_18_305: sos_okres_18.sos_ok_18_305[period]
+            sos_o_18_306: sos_okres_18.sos_ok_18_306[period]
+            sos_o_18_307: sos_okres_18.sos_ok_18_307[period]
+            sos_o_18_308: sos_okres_18.sos_ok_18_308[period]
+            sos_o_18_309: sos_okres_18.sos_ok_18_309[period]
+            sos_o_18_401: sos_okres_18.sos_ok_18_401[period]
+            sos_o_18_402: sos_okres_18.sos_ok_18_402[period]
+            sos_o_18_403: sos_okres_18.sos_ok_18_403[period]
+            sos_o_18_404: sos_okres_18.sos_ok_18_404[period]
+            sos_o_18_405: sos_okres_18.sos_ok_18_405[period]
+            sos_o_18_406: sos_okres_18.sos_ok_18_406[period]
+            sos_o_18_407: sos_okres_18.sos_ok_18_407[period]
+            sos_o_18_501: sos_okres_18.sos_ok_18_501[period]
+            sos_o_18_502: sos_okres_18.sos_ok_18_502[period]
+            sos_o_18_503: sos_okres_18.sos_ok_18_503[period]
+            sos_o_18_504: sos_okres_18.sos_ok_18_504[period]
+            sos_o_18_505: sos_okres_18.sos_ok_18_505[period]
+            sos_o_18_506: sos_okres_18.sos_ok_18_506[period]
+            sos_o_18_507: sos_okres_18.sos_ok_18_507[period]
+            sos_o_18_508: sos_okres_18.sos_ok_18_508[period]
+            sos_o_18_509: sos_okres_18.sos_ok_18_509[period]
+            sos_o_18_510: sos_okres_18.sos_ok_18_510[period]
+            sos_o_18_511: sos_okres_18.sos_ok_18_511[period]
+            sos_o_18_601: sos_okres_18.sos_ok_18_601[period]
+            sos_o_18_602: sos_okres_18.sos_ok_18_602[period]
+            sos_o_18_603: sos_okres_18.sos_ok_18_603[period]
+            sos_o_18_604: sos_okres_18.sos_ok_18_604[period]
+            sos_o_18_605: sos_okres_18.sos_ok_18_605[period]
+            sos_o_18_606: sos_okres_18.sos_ok_18_606[period]
+            sos_o_18_607: sos_okres_18.sos_ok_18_607[period]
+            sos_o_18_608: sos_okres_18.sos_ok_18_608[period]
+            sos_o_18_609: sos_okres_18.sos_ok_18_609[period]
+            sos_o_18_610: sos_okres_18.sos_ok_18_610[period]
+            sos_o_18_611: sos_okres_18.sos_ok_18_611[period]
+            sos_o_18_612: sos_okres_18.sos_ok_18_612[period]
+            sos_o_18_613: sos_okres_18.sos_ok_18_613[period]
+            sos_o_18_701: sos_okres_18.sos_ok_18_701[period]
+            sos_o_18_702: sos_okres_18.sos_ok_18_702[period]
+            sos_o_18_703: sos_okres_18.sos_ok_18_703[period]
+            sos_o_18_704: sos_okres_18.sos_ok_18_704[period]
+            sos_o_18_705: sos_okres_18.sos_ok_18_705[period]
+            sos_o_18_706: sos_okres_18.sos_ok_18_706[period]
+            sos_o_18_707: sos_okres_18.sos_ok_18_707[period]
+            sos_o_18_708: sos_okres_18.sos_ok_18_708[period]
+            sos_o_18_709: sos_okres_18.sos_ok_18_709[period]
+            sos_o_18_710: sos_okres_18.sos_ok_18_710[period]
+            sos_o_18_711: sos_okres_18.sos_ok_18_711[period]
+            sos_o_18_712: sos_okres_18.sos_ok_18_712[period]
+            sos_o_18_713: sos_okres_18.sos_ok_18_713[period]
+            sos_o_18_801: sos_okres_18.sos_ok_18_801[period]
+            sos_o_18_800: sos_okres_18.sos_ok_18_800[period]
+            sos_o_18_806: sos_okres_18.sos_ok_18_806[period]
+            sos_o_18_807: sos_okres_18.sos_ok_18_807[period]
+            sos_o_18_808: sos_okres_18.sos_ok_18_808[period]
+            sos_o_18_809: sos_okres_18.sos_ok_18_809[period]
+            sos_o_18_810: sos_okres_18.sos_ok_18_810[period]
+            sos_o_18_811: sos_okres_18.sos_ok_18_811[period]
+
+
+
+            sos_o_19_100: sos_okres_19.sos_ok_19_100[period]
+            sos_o_19_106: sos_okres_19.sos_ok_19_106[period]
+            sos_o_19_107: sos_okres_19.sos_ok_19_107[period]
+            sos_o_19_108: sos_okres_19.sos_ok_19_108[period]
+            sos_o_19_201: sos_okres_19.sos_ok_19_201[period]
+            sos_o_19_202: sos_okres_19.sos_ok_19_202[period]
+            sos_o_19_203: sos_okres_19.sos_ok_19_203[period]
+            sos_o_19_204: sos_okres_19.sos_ok_19_204[period]
+            sos_o_19_205: sos_okres_19.sos_ok_19_205[period]
+            sos_o_19_206: sos_okres_19.sos_ok_19_206[period]
+            sos_o_19_207: sos_okres_19.sos_ok_19_207[period]
+            sos_o_19_301: sos_okres_19.sos_ok_19_301[period]
+            sos_o_19_302: sos_okres_19.sos_ok_19_302[period]
+            sos_o_19_303: sos_okres_19.sos_ok_19_303[period]
+            sos_o_19_304: sos_okres_19.sos_ok_19_304[period]
+            sos_o_19_305: sos_okres_19.sos_ok_19_305[period]
+            sos_o_19_306: sos_okres_19.sos_ok_19_306[period]
+            sos_o_19_307: sos_okres_19.sos_ok_19_307[period]
+            sos_o_19_308: sos_okres_19.sos_ok_19_308[period]
+            sos_o_19_309: sos_okres_19.sos_ok_19_309[period]
+            sos_o_19_401: sos_okres_19.sos_ok_19_401[period]
+            sos_o_19_402: sos_okres_19.sos_ok_19_402[period]
+            sos_o_19_403: sos_okres_19.sos_ok_19_403[period]
+            sos_o_19_404: sos_okres_19.sos_ok_19_404[period]
+            sos_o_19_405: sos_okres_19.sos_ok_19_405[period]
+            sos_o_19_406: sos_okres_19.sos_ok_19_406[period]
+            sos_o_19_407: sos_okres_19.sos_ok_19_407[period]
+            sos_o_19_501: sos_okres_19.sos_ok_19_501[period]
+            sos_o_19_502: sos_okres_19.sos_ok_19_502[period]
+            sos_o_19_503: sos_okres_19.sos_ok_19_503[period]
+            sos_o_19_504: sos_okres_19.sos_ok_19_504[period]
+            sos_o_19_505: sos_okres_19.sos_ok_19_505[period]
+            sos_o_19_506: sos_okres_19.sos_ok_19_506[period]
+            sos_o_19_507: sos_okres_19.sos_ok_19_507[period]
+            sos_o_19_508: sos_okres_19.sos_ok_19_508[period]
+            sos_o_19_509: sos_okres_19.sos_ok_19_509[period]
+            sos_o_19_510: sos_okres_19.sos_ok_19_510[period]
+            sos_o_19_511: sos_okres_19.sos_ok_19_511[period]
+            sos_o_19_601: sos_okres_19.sos_ok_19_601[period]
+            sos_o_19_602: sos_okres_19.sos_ok_19_602[period]
+            sos_o_19_603: sos_okres_19.sos_ok_19_603[period]
+            sos_o_19_604: sos_okres_19.sos_ok_19_604[period]
+            sos_o_19_605: sos_okres_19.sos_ok_19_605[period]
+            sos_o_19_606: sos_okres_19.sos_ok_19_606[period]
+            sos_o_19_607: sos_okres_19.sos_ok_19_607[period]
+            sos_o_19_608: sos_okres_19.sos_ok_19_608[period]
+            sos_o_19_609: sos_okres_19.sos_ok_19_609[period]
+            sos_o_19_610: sos_okres_19.sos_ok_19_610[period]
+            sos_o_19_611: sos_okres_19.sos_ok_19_611[period]
+            sos_o_19_612: sos_okres_19.sos_ok_19_612[period]
+            sos_o_19_613: sos_okres_19.sos_ok_19_613[period]
+            sos_o_19_701: sos_okres_19.sos_ok_19_701[period]
+            sos_o_19_702: sos_okres_19.sos_ok_19_702[period]
+            sos_o_19_703: sos_okres_19.sos_ok_19_703[period]
+            sos_o_19_704: sos_okres_19.sos_ok_19_704[period]
+            sos_o_19_705: sos_okres_19.sos_ok_19_705[period]
+            sos_o_19_706: sos_okres_19.sos_ok_19_706[period]
+            sos_o_19_707: sos_okres_19.sos_ok_19_707[period]
+            sos_o_19_708: sos_okres_19.sos_ok_19_708[period]
+            sos_o_19_709: sos_okres_19.sos_ok_19_709[period]
+            sos_o_19_710: sos_okres_19.sos_ok_19_710[period]
+            sos_o_19_711: sos_okres_19.sos_ok_19_711[period]
+            sos_o_19_712: sos_okres_19.sos_ok_19_712[period]
+            sos_o_19_713: sos_okres_19.sos_ok_19_713[period]
+            sos_o_19_801: sos_okres_19.sos_ok_19_801[period]
+            sos_o_19_800: sos_okres_19.sos_ok_19_800[period]
+            sos_o_19_806: sos_okres_19.sos_ok_19_806[period]
+            sos_o_19_807: sos_okres_19.sos_ok_19_807[period]
+            sos_o_19_808: sos_okres_19.sos_ok_19_808[period]
+            sos_o_19_809: sos_okres_19.sos_ok_19_809[period]
+            sos_o_19_810: sos_okres_19.sos_ok_19_810[period]
+            sos_o_19_811: sos_okres_19.sos_ok_19_811[period]                     

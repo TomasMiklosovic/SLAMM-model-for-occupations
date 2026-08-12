@@ -1,0 +1,864 @@
+import: 
+     - premenne.yml
+     
+     
+entities:
+    person:
+        fields:
+            - sex: int
+            - okres: int
+            - age: int
+            - country_b: int
+            - number_children: int
+            - nahoda: float
+            - nace: int
+            - isco: int
+            - hatlevp: int
+            - status: int
+            - qual4: {type: int, initialdata: False}
+            - hatfield1: {type: int, initialdata: False}
+            - hatlev5: {type: int, initialdata: False}  
+            - hatlev: {type: int, initialdata: False}             
+            - status1y: {type: int, initialdata: False}
+            - okres_1y: {type: int, initialdata: False}        
+            - to_give_birth: {type: bool, initialdata: False}
+            - dead: {type: bool, initialdata: False}
+            - age_float: {type: float, initialdata: False}
+            - days: {type: float, initialdata: False}
+            - nace1y: {type: int, initialdata: False}
+            - qual: {type: int, initialdata: False}     
+            - qual1y: {type: int, initialdata: False}     
+            - to_immigrate: {type: bool, initialdata: False}
+            - immigrant_new: {type: bool, initialdata: False}
+            - immigrant_sim: {type: bool, initialdata: False}
+            - immigrant_score: {type: float, initialdata: False}
+            - immigrant: {type: bool, initialdata: False}
+            - vystahovanie: {type: bool, initialdata: False}
+            - pristahovanie: {type: bool, initialdata: False}
+            - okres_m: {type: int, initialdata: False}
+            - zmena_bydliska: {type: bool, initialdata: False}
+            - typ_skoly: {type: int, initialdata: False}
+            - typ_skoly_p: {type: bool, initialdata: False}            
+        macros:
+            ISMALE: sex == 1
+            ISFEMALE: sex == 2            
+            
+        processes:             
+        
+##################################################
+##  Processes “age1” disaggregates the 5 years age-groups  into one year age cohorts. For this disaggregation a random function was used keeping the proportions of each
+##  of the one year age cohort within the 5 years age cohorts as they were observed in the demographic statistics by the end of 2011.
+################################################## 
+            age1(): 
+               - age: if(age==90, choice([90,91,92,93,94,95,96,97,98,99,100],[0.14, 0.13, 0.12, 0.11, 0.10, 0.09, 0.08, 0.07, 0.06, 0.05, 0.05]),age) 
+               - days: uniform()
+               - number_children: 
+                    if(sex==2, 
+                    if(age==15, choice([0,1,2,3,4,5], [0.986894199, 0.009279884, 0.0028142, 0.000627962, 0.000081403, 0.000302352]),
+                    if(age==16, choice([0,1,2,3,4,5], [0.972964604, 0.019143075, 0.005805294, 0.001295396, 0.000167922, 0.000623709]),
+                    if(age==17, choice([0,1,2,3,4,5], [0.945854318, 0.038339179, 0.011626668, 0.002594381, 0.000336309, 0.001249146]),
+                    if(age==18, choice([0,1,2,3,4,5], [0.924360803, 0.053558189, 0.016241957, 0.003624238, 0.000469809, 0.001745004]),
+                    if(age==19, choice([0,1,2,3,4,5], [0.893805564, 0.075193576, 0.022803064, 0.005088287, 0.000659593, 0.002449916]),
+                    if(age>=20 and age<25, choice([0,1,2,3,4,5], [0.775409174, 0.1548844, 0.050839918, 0.011924579, 0.003682094, 0.003259835]),
+                    if(age>=25 and age<30, choice([0,1,2,3,4,5], [0.498227223, 0.283783981, 0.165865209, 0.03199456, 0.008535919, 0.011593109]),
+                    if(age>=30 and age<35, choice([0,1,2,3,4,5], [0.239286796, 0.297193172, 0.357427035, 0.072616912, 0.015226243, 0.018249843]),
+                    if(age>=35 and age<40, choice([0,1,2,3,4,5], [0.117041429, 0.226295889, 0.469170645, 0.129395516, 0.030401638, 0.027694884]),
+                    if(age>=40 and age<45, choice([0,1,2,3,4,5], [0.093422362, 0.162032979, 0.488969354, 0.169296383, 0.047507487, 0.038771434]),
+                    if(age>=45 and age<50, choice([0,1,2,3,4,5], [0.066209477, 0.120922745, 0.506486311, 0.206457379, 0.059627201, 0.040296887]),
+                    if(age>=50 and age<55, choice([0,1,2,3,4,5], [0.045520645, 0.099103898, 0.504747978, 0.238972207, 0.068686104, 0.04296917]),
+                    if(age>=55 and age<60, choice([0,1,2,3,4,5], [0.037372373, 0.090605337, 0.498056975, 0.256282522, 0.074567151, 0.043115643]),
+                    if(age>=60 and age<65, choice([0,1,2,3,4,5], [0.024919804, 0.092351637, 0.459815267, 0.272170629, 0.091654525, 0.059088137]),
+                    choice([0,1,2,3,4,5], [1, 0, 0, 0, 0, 0]))))))))))))))),0)    
+
+               - okres: if(okres==0,101, okres) 
+               - okres_m: okres
+               - okres_m: if(okres==101 or okres==102 or okres==103 or okres==104 or okres==105, 100, okres_m)
+               - okres_m: if(okres==802 or okres==803 or okres==804 or okres==805, 800, okres_m)
+               - okres_1y: okres
+
+               
+##      poradie typ_skoly pre učiteľov
+##MŠ	materská škola	1
+##ŠMŠ	špeciálna materská škola	2
+##ZŠ	základná škola	3
+##ŠZŠ	špecálna základná škola	4
+##GYM	gymnázium	5
+##INE	športové gymnázium / škola umeleckého priemyslu	6
+##SOŠ	stredná odborná škola	7
+##ŠSŠ	špeciálna stredná škola	8
+##KON	konzervatórium	9
+               - typ_skoly: -1
+               - skore: if(nace==16, 1,0)
+               - typ_skoly_p: if(age>=18 and age<=87, align_abs(skore, 'align_ucitel_1.csv'),False)               
+               - typ_skoly: if(typ_skoly_p, 1, typ_skoly)
+               - typ_skoly_p: if(typ_skoly==-1 and age>=18 and age<=87, align_abs(skore, 'align_ucitel_2.csv'),False)
+               - typ_skoly: if(typ_skoly_p, 2, typ_skoly)
+               - typ_skoly_p: if(typ_skoly==-1 and age>=18 and age<=87, align_abs(skore, 'align_ucitel_3.csv'),False)
+               - typ_skoly: if(typ_skoly_p, 3, typ_skoly)
+               - typ_skoly_p: if(typ_skoly==-1 and age>=18 and age<=87, align_abs(skore, 'align_ucitel_4.csv'),False)
+               - typ_skoly: if(typ_skoly_p, 4, typ_skoly)
+               - typ_skoly_p: if(typ_skoly==-1 and age>=18 and age<=87, align_abs(skore, 'align_ucitel_5.csv'),False)
+               - typ_skoly: if(typ_skoly_p, 5, typ_skoly)
+               - typ_skoly_p: if(typ_skoly==-1 and age>=18 and age<=87, align_abs(skore, 'align_ucitel_6.csv'),False)
+               - typ_skoly: if(typ_skoly_p, 6, typ_skoly)
+               - typ_skoly_p: if(typ_skoly==-1 and age>=18 and age<=87, align_abs(skore, 'align_ucitel_7.csv'),False)
+               - typ_skoly: if(typ_skoly_p, 7, typ_skoly)
+               - typ_skoly_p: if(typ_skoly==-1 and age>=18 and age<=87, align_abs(skore, 'align_ucitel_8.csv'),False)
+               - typ_skoly: if(typ_skoly_p, 8, typ_skoly)
+               - typ_skoly_p: if(typ_skoly==-1 and age>=18 and age<=87, align_abs(skore, 'align_ucitel_9.csv'),False)
+               - typ_skoly: if(typ_skoly_p, 9, typ_skoly)
+
+               - status: if(typ_skoly>0, 1, status)
+               - status1y: status 
+               
+               
+            ageing():           
+               - age: age + 1
+               - age: if(age>100, 100, age)
+               - age_float: age+days
+            
+
+               
+            birth():
+               - to_give_birth: False
+               - to_give_birth: if(ISFEMALE and (age >= 15) and (age < 50),
+                    if(okres==101, logit_regr (0.0, align='fertilita_alt_101.csv'),
+                    if(okres==102, logit_regr (0.0, align='fertilita_alt_102.csv'),
+                    if(okres==103, logit_regr (0.0, align='fertilita_alt_103.csv'),               
+                    if(okres==104, logit_regr (0.0, align='fertilita_alt_104.csv'),
+                    if(okres==105, logit_regr (0.0, align='fertilita_alt_105.csv'),
+                    if(okres==106, logit_regr (0.0, align='fertilita_alt_106.csv'),
+                    if(okres==107, logit_regr (0.0, align='fertilita_alt_107.csv'),
+                    if(okres==108, logit_regr (0.0, align='fertilita_alt_108.csv'),
+                    if(okres==201, logit_regr (0.0, align='fertilita_alt_201.csv'),
+                    if(okres==202, logit_regr (0.0, align='fertilita_alt_202.csv'),
+                    if(okres==203, logit_regr (0.0, align='fertilita_alt_203.csv'),
+                    if(okres==204, logit_regr (0.0, align='fertilita_alt_204.csv'),
+                    if(okres==205, logit_regr (0.0, align='fertilita_alt_205.csv'),
+                    if(okres==206, logit_regr (0.0, align='fertilita_alt_206.csv'),
+                    if(okres==207, logit_regr (0.0, align='fertilita_alt_207.csv'),
+                    if(okres==301, logit_regr (0.0, align='fertilita_alt_301.csv'),
+                    if(okres==302, logit_regr (0.0, align='fertilita_alt_302.csv'),
+                    if(okres==303, logit_regr (0.0, align='fertilita_alt_303.csv'),
+                    if(okres==304, logit_regr (0.0, align='fertilita_alt_304.csv'),                    
+                    if(okres==305, logit_regr (0.0, align='fertilita_alt_305.csv'),
+                    if(okres==306, logit_regr (0.0, align='fertilita_alt_306.csv'),
+                    if(okres==307, logit_regr (0.0, align='fertilita_alt_307.csv'),
+                    if(okres==308, logit_regr (0.0, align='fertilita_alt_308.csv'),
+                    if(okres==309, logit_regr (0.0, align='fertilita_alt_309.csv'),to_give_birth)))))))))))))))))))))))),to_give_birth)
+               - to_give_birth: if(ISFEMALE and (age >= 15) and (age < 50),                    
+                    if(okres==401, logit_regr (0.0, align='fertilita_alt_401.csv'),
+                    if(okres==402, logit_regr (0.0, align='fertilita_alt_402.csv'),
+                    if(okres==403, logit_regr (0.0, align='fertilita_alt_403.csv'),
+                    if(okres==404, logit_regr (0.0, align='fertilita_alt_404.csv'),
+                    if(okres==405, logit_regr (0.0, align='fertilita_alt_405.csv'),
+                    if(okres==406, logit_regr (0.0, align='fertilita_alt_406.csv'),
+                    if(okres==407, logit_regr (0.0, align='fertilita_alt_407.csv'),
+                    if(okres==501, logit_regr (0.0, align='fertilita_alt_501.csv'),
+                    if(okres==502, logit_regr (0.0, align='fertilita_alt_502.csv'),
+                    if(okres==503, logit_regr (0.0, align='fertilita_alt_503.csv'),
+                    if(okres==504, logit_regr (0.0, align='fertilita_alt_504.csv'),                    
+                    if(okres==505, logit_regr (0.0, align='fertilita_alt_505.csv'),                    
+                    if(okres==506, logit_regr (0.0, align='fertilita_alt_506.csv'),                    
+                    if(okres==507, logit_regr (0.0, align='fertilita_alt_507.csv'),                    
+                    if(okres==508, logit_regr (0.0, align='fertilita_alt_508.csv'),                    
+                    if(okres==509, logit_regr (0.0, align='fertilita_alt_509.csv'),                    
+                    if(okres==510, logit_regr (0.0, align='fertilita_alt_510.csv'),                    
+                    if(okres==511, logit_regr (0.0, align='fertilita_alt_511.csv'),to_give_birth)))))))))))))))))),to_give_birth)                    
+               - to_give_birth: if(ISFEMALE and (age >= 15) and (age < 50), 
+                    if(okres==601, logit_regr (0.0, align='fertilita_alt_601.csv'),                    
+                    if(okres==602, logit_regr (0.0, align='fertilita_alt_602.csv'),                    
+                    if(okres==603, logit_regr (0.0, align='fertilita_alt_603.csv'),                    
+                    if(okres==604, logit_regr (0.0, align='fertilita_alt_604.csv'),                    
+                    if(okres==605, logit_regr (0.0, align='fertilita_alt_605.csv'),                    
+                    if(okres==606, logit_regr (0.0, align='fertilita_alt_606.csv'),                    
+                    if(okres==607, logit_regr (0.0, align='fertilita_alt_607.csv'),                    
+                    if(okres==608, logit_regr (0.0, align='fertilita_alt_608.csv'),                    
+                    if(okres==609, logit_regr (0.0, align='fertilita_alt_609.csv'),                    
+                    if(okres==610, logit_regr (0.0, align='fertilita_alt_610.csv'),                    
+                    if(okres==611, logit_regr (0.0, align='fertilita_alt_611.csv'),                    
+                    if(okres==612, logit_regr (0.0, align='fertilita_alt_612.csv'),                    
+                    if(okres==613, logit_regr (0.0, align='fertilita_alt_613.csv'), 
+                    if(okres==701, logit_regr (0.0, align='fertilita_alt_701.csv'),                    
+                    if(okres==702, logit_regr (0.0, align='fertilita_alt_702.csv'),                    
+                    if(okres==703, logit_regr (0.0, align='fertilita_alt_703.csv'),                    
+                    if(okres==704, logit_regr (0.0, align='fertilita_alt_704.csv'),                    
+                    if(okres==705, logit_regr (0.0, align='fertilita_alt_705.csv'),                    
+                    if(okres==706, logit_regr (0.0, align='fertilita_alt_706.csv'),                    
+                    if(okres==707, logit_regr (0.0, align='fertilita_alt_707.csv'),                    
+                    if(okres==708, logit_regr (0.0, align='fertilita_alt_708.csv'),                    
+                    if(okres==709, logit_regr (0.0, align='fertilita_alt_709.csv'),                    
+                    if(okres==710, logit_regr (0.0, align='fertilita_alt_710.csv'),                    
+                    if(okres==711, logit_regr (0.0, align='fertilita_alt_711.csv'),                    
+                    if(okres==712, logit_regr (0.0, align='fertilita_alt_712.csv'),                    
+                    if(okres==713, logit_regr (0.0, align='fertilita_alt_713.csv'), to_give_birth)))))))))))))))))))))))))),to_give_birth)  
+               - to_give_birth: if(ISFEMALE and (age >= 15) and (age < 50),                     
+                    if(okres==801, logit_regr (0.0, align='fertilita_alt_801.csv'),                    
+                    if(okres==802, logit_regr (0.0, align='fertilita_alt_802.csv'),                    
+                    if(okres==803, logit_regr (0.0, align='fertilita_alt_803.csv'),                    
+                    if(okres==804, logit_regr (0.0, align='fertilita_alt_804.csv'),                    
+                    if(okres==805, logit_regr (0.0, align='fertilita_alt_805.csv'),                    
+                    if(okres==806, logit_regr (0.0, align='fertilita_alt_806.csv'),                    
+                    if(okres==807, logit_regr (0.0, align='fertilita_alt_807.csv'),                    
+                    if(okres==808, logit_regr (0.0, align='fertilita_alt_808.csv'),                    
+                    if(okres==809, logit_regr (0.0, align='fertilita_alt_809.csv'),                    
+                    if(okres==810, logit_regr (0.0, align='fertilita_alt_810.csv'),                    
+                    if(okres==811, logit_regr (0.0, align='fertilita_alt_811.csv'),to_give_birth))))))))))),to_give_birth)                   
+               - number_children: if(to_give_birth, number_children+1, number_children)
+               - new('person', filter=to_give_birth,
+                      hatlev5 = -2,
+                      okres = okres,
+                      hatfield1= -2,
+                      age = 0,
+                      status = 3,
+                      country_b = 1,
+                      days = uniform(),
+                      nahoda = nahoda,
+                      age_float = age+days,
+                      number_children = 0,
+                      sex = choice([1, 2], [0.5131, 0.4869]))                           
+
+               
+            death():
+               - dead: if(okres==101, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_101.csv'), logit_regr(0.0, align='mortalita_zeny_101.csv')),dead) 
+               - dead: if(okres==102, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_102.csv'), logit_regr(0.0, align='mortalita_zeny_102.csv')),dead) 
+               - dead: if(okres==103, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_103.csv'), logit_regr(0.0, align='mortalita_zeny_103.csv')),dead) 
+               - dead: if(okres==104, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_104.csv'), logit_regr(0.0, align='mortalita_zeny_104.csv')),dead) 
+               - dead: if(okres==105, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_105.csv'), logit_regr(0.0, align='mortalita_zeny_105.csv')),dead) 
+               - dead: if(okres==106, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_106.csv'), logit_regr(0.0, align='mortalita_zeny_106.csv')),dead) 
+               - dead: if(okres==107, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_107.csv'), logit_regr(0.0, align='mortalita_zeny_107.csv')),dead) 
+               - dead: if(okres==108, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_108.csv'), logit_regr(0.0, align='mortalita_zeny_108.csv')),dead) 
+               - dead: if(okres==201, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_201.csv'), logit_regr(0.0, align='mortalita_zeny_201.csv')),dead) 
+               - dead: if(okres==202, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_202.csv'), logit_regr(0.0, align='mortalita_zeny_202.csv')),dead) 
+               - dead: if(okres==203, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_203.csv'), logit_regr(0.0, align='mortalita_zeny_203.csv')),dead) 
+               - dead: if(okres==204, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_204.csv'), logit_regr(0.0, align='mortalita_zeny_204.csv')),dead) 
+               - dead: if(okres==205, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_205.csv'), logit_regr(0.0, align='mortalita_zeny_205.csv')),dead) 
+               - dead: if(okres==206, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_206.csv'), logit_regr(0.0, align='mortalita_zeny_206.csv')),dead) 
+               - dead: if(okres==207, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_207.csv'), logit_regr(0.0, align='mortalita_zeny_207.csv')),dead) 
+               - dead: if(okres==301, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_301.csv'), logit_regr(0.0, align='mortalita_zeny_301.csv')),dead) 
+               - dead: if(okres==302, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_302.csv'), logit_regr(0.0, align='mortalita_zeny_302.csv')),dead) 
+               - dead: if(okres==303, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_303.csv'), logit_regr(0.0, align='mortalita_zeny_303.csv')),dead) 
+               - dead: if(okres==304, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_304.csv'), logit_regr(0.0, align='mortalita_zeny_304.csv')),dead) 
+               - dead: if(okres==305, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_305.csv'), logit_regr(0.0, align='mortalita_zeny_305.csv')),dead) 
+               - dead: if(okres==306, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_306.csv'), logit_regr(0.0, align='mortalita_zeny_306.csv')),dead) 
+               - dead: if(okres==307, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_307.csv'), logit_regr(0.0, align='mortalita_zeny_307.csv')),dead) 
+               - dead: if(okres==308, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_308.csv'), logit_regr(0.0, align='mortalita_zeny_308.csv')),dead) 
+               - dead: if(okres==309, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_309.csv'), logit_regr(0.0, align='mortalita_zeny_309.csv')),dead) 
+               - dead: if(okres==401, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_401.csv'), logit_regr(0.0, align='mortalita_zeny_401.csv')),dead) 
+               - dead: if(okres==402, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_402.csv'), logit_regr(0.0, align='mortalita_zeny_402.csv')),dead) 
+               - dead: if(okres==403, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_403.csv'), logit_regr(0.0, align='mortalita_zeny_403.csv')),dead) 
+               - dead: if(okres==404, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_404.csv'), logit_regr(0.0, align='mortalita_zeny_404.csv')),dead) 
+               - dead: if(okres==405, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_405.csv'), logit_regr(0.0, align='mortalita_zeny_405.csv')),dead) 
+               - dead: if(okres==406, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_406.csv'), logit_regr(0.0, align='mortalita_zeny_406.csv')),dead) 
+               - dead: if(okres==407, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_407.csv'), logit_regr(0.0, align='mortalita_zeny_407.csv')),dead) 
+               - dead: if(okres==501, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_501.csv'), logit_regr(0.0, align='mortalita_zeny_501.csv')),dead) 
+               - dead: if(okres==502, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_502.csv'), logit_regr(0.0, align='mortalita_zeny_502.csv')),dead) 
+               - dead: if(okres==503, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_503.csv'), logit_regr(0.0, align='mortalita_zeny_503.csv')),dead) 
+               - dead: if(okres==504, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_504.csv'), logit_regr(0.0, align='mortalita_zeny_504.csv')),dead) 
+               - dead: if(okres==505, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_505.csv'), logit_regr(0.0, align='mortalita_zeny_505.csv')),dead) 
+               - dead: if(okres==506, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_506.csv'), logit_regr(0.0, align='mortalita_zeny_506.csv')),dead) 
+               - dead: if(okres==507, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_507.csv'), logit_regr(0.0, align='mortalita_zeny_507.csv')),dead) 
+               - dead: if(okres==508, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_508.csv'), logit_regr(0.0, align='mortalita_zeny_508.csv')),dead) 
+               - dead: if(okres==509, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_509.csv'), logit_regr(0.0, align='mortalita_zeny_509.csv')),dead) 
+               - dead: if(okres==510, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_510.csv'), logit_regr(0.0, align='mortalita_zeny_510.csv')),dead) 
+               - dead: if(okres==511, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_511.csv'), logit_regr(0.0, align='mortalita_zeny_511.csv')),dead) 
+               - dead: if(okres==601, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_601.csv'), logit_regr(0.0, align='mortalita_zeny_601.csv')),dead) 
+               - dead: if(okres==602, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_602.csv'), logit_regr(0.0, align='mortalita_zeny_602.csv')),dead) 
+               - dead: if(okres==603, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_603.csv'), logit_regr(0.0, align='mortalita_zeny_603.csv')),dead) 
+               - dead: if(okres==604, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_604.csv'), logit_regr(0.0, align='mortalita_zeny_604.csv')),dead) 
+               - dead: if(okres==605, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_605.csv'), logit_regr(0.0, align='mortalita_zeny_605.csv')),dead) 
+               - dead: if(okres==606, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_606.csv'), logit_regr(0.0, align='mortalita_zeny_606.csv')),dead) 
+               - dead: if(okres==607, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_607.csv'), logit_regr(0.0, align='mortalita_zeny_607.csv')),dead) 
+               - dead: if(okres==608, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_608.csv'), logit_regr(0.0, align='mortalita_zeny_608.csv')),dead) 
+               - dead: if(okres==609, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_609.csv'), logit_regr(0.0, align='mortalita_zeny_609.csv')),dead) 
+               - dead: if(okres==610, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_610.csv'), logit_regr(0.0, align='mortalita_zeny_610.csv')),dead) 
+               - dead: if(okres==611, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_611.csv'), logit_regr(0.0, align='mortalita_zeny_611.csv')),dead) 
+               - dead: if(okres==612, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_612.csv'), logit_regr(0.0, align='mortalita_zeny_612.csv')),dead) 
+               - dead: if(okres==613, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_613.csv'), logit_regr(0.0, align='mortalita_zeny_613.csv')),dead) 
+               - dead: if(okres==701, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_701.csv'), logit_regr(0.0, align='mortalita_zeny_701.csv')),dead) 
+               - dead: if(okres==702, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_702.csv'), logit_regr(0.0, align='mortalita_zeny_702.csv')),dead) 
+               - dead: if(okres==703, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_703.csv'), logit_regr(0.0, align='mortalita_zeny_703.csv')),dead) 
+               - dead: if(okres==704, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_704.csv'), logit_regr(0.0, align='mortalita_zeny_704.csv')),dead) 
+               - dead: if(okres==705, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_705.csv'), logit_regr(0.0, align='mortalita_zeny_705.csv')),dead) 
+               - dead: if(okres==706, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_706.csv'), logit_regr(0.0, align='mortalita_zeny_706.csv')),dead) 
+               - dead: if(okres==707, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_707.csv'), logit_regr(0.0, align='mortalita_zeny_707.csv')),dead) 
+               - dead: if(okres==708, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_708.csv'), logit_regr(0.0, align='mortalita_zeny_708.csv')),dead) 
+               - dead: if(okres==709, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_709.csv'), logit_regr(0.0, align='mortalita_zeny_709.csv')),dead) 
+               - dead: if(okres==710, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_710.csv'), logit_regr(0.0, align='mortalita_zeny_710.csv')),dead) 
+               - dead: if(okres==711, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_711.csv'), logit_regr(0.0, align='mortalita_zeny_711.csv')),dead) 
+               - dead: if(okres==712, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_712.csv'), logit_regr(0.0, align='mortalita_zeny_712.csv')),dead) 
+               - dead: if(okres==713, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_713.csv'), logit_regr(0.0, align='mortalita_zeny_713.csv')),dead) 
+               - dead: if(okres==801, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_801.csv'), logit_regr(0.0, align='mortalita_zeny_801.csv')),dead) 
+               - dead: if(okres==802, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_802.csv'), logit_regr(0.0, align='mortalita_zeny_802.csv')),dead) 
+               - dead: if(okres==803, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_803.csv'), logit_regr(0.0, align='mortalita_zeny_803.csv')),dead) 
+               - dead: if(okres==804, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_804.csv'), logit_regr(0.0, align='mortalita_zeny_804.csv')),dead) 
+               - dead: if(okres==805, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_805.csv'), logit_regr(0.0, align='mortalita_zeny_805.csv')),dead) 
+               - dead: if(okres==806, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_806.csv'), logit_regr(0.0, align='mortalita_zeny_806.csv')),dead) 
+               - dead: if(okres==807, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_807.csv'), logit_regr(0.0, align='mortalita_zeny_807.csv')),dead) 
+               - dead: if(okres==808, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_808.csv'), logit_regr(0.0, align='mortalita_zeny_808.csv')),dead) 
+               - dead: if(okres==809, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_809.csv'), logit_regr(0.0, align='mortalita_zeny_809.csv')),dead) 
+               - dead: if(okres==810, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_810.csv'), logit_regr(0.0, align='mortalita_zeny_810.csv')),dead) 
+               - dead: if(okres==811, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_811.csv'), logit_regr(0.0, align='mortalita_zeny_811.csv')),dead) 
+               - dead: if(okres==999, if(ISMALE, logit_regr(0.0, align='mortalita_muzi_999.csv'), logit_regr(0.0, align='mortalita_zeny_999.csv')),dead) 
+
+               - dead: if(age>=100, True, dead)
+               - csv(period, groupby(period, age, dead, typ_skoly, status, period), fname='dead.csv', mode='a')  
+               - remove(dead)
+               
+            mobilita_vnutorna():
+               - okres_1y: okres
+               - vystahovanie: False
+               - skore_vys: nahoda
+               - vystahovanie: align_abs(skore_vys, 'vystahovani.csv', filter=age>1 and age<70, frac_need="uniform")
+               - nahoda: if(vystahovanie, nahoda-0.1, nahoda)
+               - okres: if(vystahovanie,9999, okres)
+               - pristahovanie: False
+
+           
+               - pristahovanie: align_abs(days, mob_prista_101, filter=okres==9999)
+               - okres: if(pristahovanie, 101, okres)
+               - pristahovanie: align_abs(days, mob_prista_102, filter=okres==9999)
+               - okres: if(pristahovanie, 102, okres)
+               - pristahovanie: align_abs(days, mob_prista_103, filter=okres==9999)
+               - okres: if(pristahovanie, 103, okres)               
+               - pristahovanie: align_abs(days, mob_prista_104, filter=okres==9999)
+               - okres: if(pristahovanie, 104, okres) 
+               - pristahovanie: align_abs(days, mob_prista_105, filter=okres==9999)
+               - okres: if(pristahovanie, 105, okres) 
+               - pristahovanie: align_abs(days, mob_prista_106, filter=okres==9999)
+               - okres: if(pristahovanie, 106, okres) 
+               - pristahovanie: align_abs(days, mob_prista_107, filter=okres==9999)
+               - okres: if(pristahovanie, 107, okres) 
+               - pristahovanie: align_abs(days, mob_prista_108, filter=okres==9999)
+               - okres: if(pristahovanie, 108, okres) 
+               - pristahovanie: align_abs(days, mob_prista_201, filter=okres==9999)
+               - okres: if(pristahovanie, 201, okres) 
+               - pristahovanie: align_abs(days, mob_prista_202, filter=okres==9999)
+               - okres: if(pristahovanie, 202, okres) 
+               - pristahovanie: align_abs(days, mob_prista_203, filter=okres==9999)
+               - okres: if(pristahovanie, 203, okres) 
+               - pristahovanie: align_abs(days, mob_prista_204, filter=okres==9999)
+               - okres: if(pristahovanie, 204, okres) 
+               - pristahovanie: align_abs(days, mob_prista_205, filter=okres==9999)
+               - okres: if(pristahovanie, 205, okres) 
+               - pristahovanie: align_abs(days, mob_prista_206, filter=okres==9999)
+               - okres: if(pristahovanie, 206, okres) 
+               - pristahovanie: align_abs(days, mob_prista_207, filter=okres==9999)
+               - okres: if(pristahovanie, 207, okres) 
+               - pristahovanie: align_abs(days, mob_prista_301, filter=okres==9999)
+               - okres: if(pristahovanie, 301, okres) 
+               - pristahovanie: align_abs(days, mob_prista_302, filter=okres==9999)
+               - okres: if(pristahovanie, 302, okres) 
+               - pristahovanie: align_abs(days, mob_prista_303, filter=okres==9999)
+               - okres: if(pristahovanie, 303, okres) 
+               - pristahovanie: align_abs(days, mob_prista_304, filter=okres==9999)
+               - okres: if(pristahovanie, 304, okres) 
+               - pristahovanie: align_abs(days, mob_prista_305, filter=okres==9999)
+               - okres: if(pristahovanie, 305, okres) 
+               - pristahovanie: align_abs(days, mob_prista_306, filter=okres==9999)
+               - okres: if(pristahovanie, 306, okres) 
+               - pristahovanie: align_abs(days, mob_prista_307, filter=okres==9999)
+               - okres: if(pristahovanie, 307, okres) 
+               - pristahovanie: align_abs(days, mob_prista_308, filter=okres==9999)
+               - okres: if(pristahovanie, 308, okres) 
+               - pristahovanie: align_abs(days, mob_prista_309, filter=okres==9999)
+               - okres: if(pristahovanie, 309, okres) 
+               - pristahovanie: align_abs(days, mob_prista_401, filter=okres==9999)
+               - okres: if(pristahovanie, 401, okres) 
+               - pristahovanie: align_abs(days, mob_prista_402, filter=okres==9999)
+               - okres: if(pristahovanie, 402, okres) 
+               - pristahovanie: align_abs(days, mob_prista_403, filter=okres==9999)
+               - okres: if(pristahovanie, 403, okres) 
+               - pristahovanie: align_abs(days, mob_prista_404, filter=okres==9999)
+               - okres: if(pristahovanie, 404, okres) 
+               - pristahovanie: align_abs(days, mob_prista_405, filter=okres==9999)
+               - okres: if(pristahovanie, 405, okres) 
+               - pristahovanie: align_abs(days, mob_prista_406, filter=okres==9999)
+               - okres: if(pristahovanie, 406, okres) 
+               - pristahovanie: align_abs(days, mob_prista_407, filter=okres==9999)
+               - okres: if(pristahovanie, 407, okres) 
+               - pristahovanie: align_abs(days, mob_prista_501, filter=okres==9999)
+               - okres: if(pristahovanie, 501, okres)
+               - pristahovanie: align_abs(days, mob_prista_502, filter=okres==9999)
+               - okres: if(pristahovanie, 502, okres)
+               - pristahovanie: align_abs(days, mob_prista_503, filter=okres==9999)
+               - okres: if(pristahovanie, 503, okres)
+               - pristahovanie: align_abs(days, mob_prista_504, filter=okres==9999)
+               - okres: if(pristahovanie, 504, okres)
+               - pristahovanie: align_abs(days, mob_prista_505, filter=okres==9999)
+               - okres: if(pristahovanie, 505, okres)
+               - pristahovanie: align_abs(days, mob_prista_506, filter=okres==9999)
+               - okres: if(pristahovanie, 506, okres)
+               - pristahovanie: align_abs(days, mob_prista_507, filter=okres==9999)
+               - okres: if(pristahovanie, 507, okres)
+               - pristahovanie: align_abs(days, mob_prista_508, filter=okres==9999)
+               - okres: if(pristahovanie, 508, okres)
+               - pristahovanie: align_abs(days, mob_prista_509, filter=okres==9999)
+               - okres: if(pristahovanie, 509, okres)
+               - pristahovanie: align_abs(days, mob_prista_510, filter=okres==9999)
+               - okres: if(pristahovanie, 510, okres)
+               - pristahovanie: align_abs(days, mob_prista_511, filter=okres==9999)
+               - okres: if(pristahovanie, 511, okres)
+               - pristahovanie: align_abs(days, mob_prista_601, filter=okres==9999)
+               - okres: if(pristahovanie, 601, okres)
+               - pristahovanie: align_abs(days, mob_prista_602, filter=okres==9999)
+               - okres: if(pristahovanie, 602, okres)
+               - pristahovanie: align_abs(days, mob_prista_603, filter=okres==9999)
+               - okres: if(pristahovanie, 603, okres)
+               - pristahovanie: align_abs(days, mob_prista_604, filter=okres==9999)
+               - okres: if(pristahovanie, 604, okres)
+               - pristahovanie: align_abs(days, mob_prista_605, filter=okres==9999)
+               - okres: if(pristahovanie, 605, okres)
+               - pristahovanie: align_abs(days, mob_prista_606, filter=okres==9999)
+               - okres: if(pristahovanie, 606, okres)
+               - pristahovanie: align_abs(days, mob_prista_607, filter=okres==9999)
+               - okres: if(pristahovanie, 607, okres)
+               - pristahovanie: align_abs(days, mob_prista_608, filter=okres==9999)
+               - okres: if(pristahovanie, 608, okres)
+               - pristahovanie: align_abs(days, mob_prista_609, filter=okres==9999)
+               - okres: if(pristahovanie, 609, okres)
+               - pristahovanie: align_abs(days, mob_prista_610, filter=okres==9999)
+               - okres: if(pristahovanie, 610, okres)
+               - pristahovanie: align_abs(days, mob_prista_611, filter=okres==9999)
+               - okres: if(pristahovanie, 611, okres)
+               - pristahovanie: align_abs(days, mob_prista_612, filter=okres==9999)
+               - okres: if(pristahovanie, 612, okres)
+               - pristahovanie: align_abs(days, mob_prista_613, filter=okres==9999)
+               - okres: if(pristahovanie, 613, okres)
+               - pristahovanie: align_abs(days, mob_prista_701, filter=okres==9999)
+               - okres: if(pristahovanie, 701, okres)
+               - pristahovanie: align_abs(days, mob_prista_702, filter=okres==9999)
+               - okres: if(pristahovanie, 702, okres)
+               - pristahovanie: align_abs(days, mob_prista_703, filter=okres==9999)
+               - okres: if(pristahovanie, 703, okres)
+               - pristahovanie: align_abs(days, mob_prista_704, filter=okres==9999)
+               - okres: if(pristahovanie, 704, okres)
+               - pristahovanie: align_abs(days, mob_prista_705, filter=okres==9999)
+               - okres: if(pristahovanie, 705, okres)
+               - pristahovanie: align_abs(days, mob_prista_706, filter=okres==9999)
+               - okres: if(pristahovanie, 706, okres)
+               - pristahovanie: align_abs(days, mob_prista_707, filter=okres==9999)
+               - okres: if(pristahovanie, 707, okres)
+               - pristahovanie: align_abs(days, mob_prista_708, filter=okres==9999)
+               - okres: if(pristahovanie, 708, okres)
+               - pristahovanie: align_abs(days, mob_prista_709, filter=okres==9999)
+               - okres: if(pristahovanie, 709, okres)
+               - pristahovanie: align_abs(days, mob_prista_710, filter=okres==9999)
+               - okres: if(pristahovanie, 710, okres)
+               - pristahovanie: align_abs(days, mob_prista_711, filter=okres==9999)
+               - okres: if(pristahovanie, 711, okres)
+               - pristahovanie: align_abs(days, mob_prista_712, filter=okres==9999)
+               - okres: if(pristahovanie, 712, okres)
+               - pristahovanie: align_abs(days, mob_prista_713, filter=okres==9999)
+               - okres: if(pristahovanie, 713, okres)
+               - pristahovanie: align_abs(days, mob_prista_801, filter=okres==9999)
+               - okres: if(pristahovanie, 801, okres)
+               - pristahovanie: align_abs(days, mob_prista_802, filter=okres==9999)
+               - okres: if(pristahovanie, 802, okres)
+               - pristahovanie: align_abs(days, mob_prista_803, filter=okres==9999)
+               - okres: if(pristahovanie, 803, okres)
+               - pristahovanie: align_abs(days, mob_prista_804, filter=okres==9999)
+               - okres: if(pristahovanie, 804, okres)
+               - pristahovanie: align_abs(days, mob_prista_805, filter=okres==9999)
+               - okres: if(pristahovanie, 805, okres)
+               - pristahovanie: align_abs(days, mob_prista_806, filter=okres==9999)
+               - okres: if(pristahovanie, 806, okres)
+               - pristahovanie: align_abs(days, mob_prista_807, filter=okres==9999)
+               - okres: if(pristahovanie, 807, okres)
+               - pristahovanie: align_abs(days, mob_prista_808, filter=okres==9999)
+               - okres: if(pristahovanie, 808, okres)
+               - pristahovanie: align_abs(days, mob_prista_809, filter=okres==9999)
+               - okres: if(pristahovanie, 809, okres)
+               - pristahovanie: align_abs(days, mob_prista_810, filter=okres==9999)
+               - okres: if(pristahovanie, 810, okres)
+               - pristahovanie: align_abs(days, mob_prista_811, filter=okres==9999)
+               - okres: if(pristahovanie, 811, okres)
+               - pristahovanie: align_abs(days, mob_prista_999, filter=okres==9999)
+               - okres: if(pristahovanie, 999, okres)
+               - okres: if(okres==9999, 999, okres)
+  
+               
+           
+            immigration(): 
+               - immigrant_sim: False
+               - immigrant_score: if(country_b!=1, 2, 0)
+
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_101>=0, align_abs(immigrant_score, mob_prista_zah_101, filter=age<=70), align_abs(0.0, -mob_prista_zah_101, filter=age<=70  and okres==101))  
+               - clone(filter=to_immigrate and mob_prista_zah_101>=0, immigrant_sim=True, vystahovanie=False, okres=101)
+               - remove(filter=to_immigrate and mob_prista_zah_101<0)
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_102>=0, align_abs(immigrant_score, mob_prista_zah_102, filter=age<=70), align_abs(0.0, -mob_prista_zah_102, filter=age<=70  and okres==102))  
+               - clone(filter=to_immigrate and mob_prista_zah_102>=0, immigrant_sim=True, vystahovanie=False, okres=102)
+               - remove(filter=to_immigrate and mob_prista_zah_102<0)
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_103>=0, align_abs(immigrant_score, mob_prista_zah_103, filter=age<=70), align_abs(0.0, -mob_prista_zah_103, filter=age<=70  and okres==103))  
+               - clone(filter=to_immigrate and mob_prista_zah_103>=0, immigrant_sim=True, okres=103)
+               - remove(filter=to_immigrate and mob_prista_zah_103<0)
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_104>=0, align_abs(immigrant_score, mob_prista_zah_104, filter=age<=70), align_abs(0.0, -mob_prista_zah_104, filter=age<=70 and okres==104))  
+               - clone(filter=to_immigrate and mob_prista_zah_104>=0, immigrant_sim=True, okres=104)
+               - remove(filter=to_immigrate and mob_prista_zah_104<0)
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_105>=0, align_abs(immigrant_score, mob_prista_zah_105, filter=age<=70), align_abs(0.0, -mob_prista_zah_105, filter=age<=70 and okres==105))  
+               - clone(filter=to_immigrate and mob_prista_zah_105>=0, immigrant_sim=True, okres=105)
+               - remove(filter=to_immigrate and mob_prista_zah_105<0 )
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_106>=0, align_abs(immigrant_score, mob_prista_zah_106, filter=age<=70), align_abs(0.0, -mob_prista_zah_106, filter=age<=70  and okres==106))  
+               - clone(filter=to_immigrate and mob_prista_zah_106>=0, immigrant_sim=True, okres=106)
+               - remove(filter=to_immigrate and mob_prista_zah_106<0)
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_107>=0, align_abs(immigrant_score, mob_prista_zah_107, filter=age<=70), align_abs(0.0, -mob_prista_zah_107, filter=age<=70  and okres==107))  
+               - clone(filter=to_immigrate and mob_prista_zah_107>=0, immigrant_sim=True, okres=107)
+               - remove(filter=to_immigrate and mob_prista_zah_107<0)
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_108>=0, align_abs(immigrant_score, mob_prista_zah_108, filter=age<=70), align_abs(0.0, -mob_prista_zah_108, filter=age<=70  and okres==108))  
+               - clone(filter=to_immigrate and mob_prista_zah_108>=0, immigrant_sim=True, okres=108)
+               - remove(filter=to_immigrate and mob_prista_zah_108<0)
+
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_201>=0, align_abs(immigrant_score, mob_prista_zah_201, filter=age<=70), align_abs(0.0, -mob_prista_zah_201, filter=age<=70  and okres==201))  
+               - clone(filter=to_immigrate and mob_prista_zah_201>=0, immigrant_sim=True, okres=201)
+               - remove(filter=to_immigrate and mob_prista_zah_201<0)               
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_202>=0, align_abs(immigrant_score, mob_prista_zah_202, filter=age<=70), align_abs(0.0, -mob_prista_zah_202, filter=age<=70  and okres==202))  
+               - clone(filter=to_immigrate and mob_prista_zah_202>=0, immigrant_sim=True, okres=202)
+               - remove(filter=to_immigrate and mob_prista_zah_202<0)                
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_203>=0, align_abs(immigrant_score, mob_prista_zah_203, filter=age<=70), align_abs(0.0, -mob_prista_zah_203, filter=age<=70  and okres==203))  
+               - clone(filter=to_immigrate and mob_prista_zah_203>=0, immigrant_sim=True, okres=203)
+               - remove(filter=to_immigrate and mob_prista_zah_203<0)                
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_204>=0, align_abs(immigrant_score, mob_prista_zah_204, filter=age<=70), align_abs(0.0, -mob_prista_zah_204, filter=age<=70  and okres==204))  
+               - clone(filter=to_immigrate and mob_prista_zah_204>=0, immigrant_sim=True, okres=204)
+               - remove(filter=to_immigrate and mob_prista_zah_204<0)                
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_205>=0, align_abs(immigrant_score, mob_prista_zah_205, filter=age<=70), align_abs(0.0, -mob_prista_zah_205, filter=age<=70  and okres==205))  
+               - clone(filter=to_immigrate and mob_prista_zah_205>=0, immigrant_sim=True, okres=205)
+               - remove(filter=to_immigrate and mob_prista_zah_205<0)                
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_206>=0, align_abs(immigrant_score, mob_prista_zah_206, filter=age<=70), align_abs(0.0, -mob_prista_zah_206, filter=age<=70  and okres==206))  
+               - clone(filter=to_immigrate and mob_prista_zah_206>=0, immigrant_sim=True, okres=206)
+               - remove(filter=to_immigrate and mob_prista_zah_206<0)                
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_207>=0, align_abs(immigrant_score, mob_prista_zah_207, filter=age<=70), align_abs(0.0, -mob_prista_zah_207, filter=age<=70  and okres==207))  
+               - clone(filter=to_immigrate and mob_prista_zah_207>=0, immigrant_sim=True, okres=207)
+               - remove(filter=to_immigrate and mob_prista_zah_207<0)                
+
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_301>=0, align_abs(immigrant_score, mob_prista_zah_301, filter=age<=70), align_abs(0.0, -mob_prista_zah_301, filter=age<=70  and okres==301))  
+               - clone(filter=to_immigrate and mob_prista_zah_301>=0, immigrant_sim=True, okres=301)
+               - remove(filter=to_immigrate and mob_prista_zah_301<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_302>=0, align_abs(immigrant_score, mob_prista_zah_302, filter=age<=70), align_abs(0.0, -mob_prista_zah_302, filter=age<=70  and okres==302))  
+               - clone(filter=to_immigrate and mob_prista_zah_302>=0, immigrant_sim=True, okres=302)
+               - remove(filter=to_immigrate and mob_prista_zah_302<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_303>=0, align_abs(immigrant_score, mob_prista_zah_303, filter=age<=70), align_abs(0.0, -mob_prista_zah_303, filter=age<=70  and okres==303))  
+               - clone(filter=to_immigrate and mob_prista_zah_303>=0, immigrant_sim=True, okres=303)
+               - remove(filter=to_immigrate and mob_prista_zah_303<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_304>=0, align_abs(immigrant_score, mob_prista_zah_304, filter=age<=70), align_abs(0.0, -mob_prista_zah_304, filter=age<=70  and okres==304))  
+               - clone(filter=to_immigrate and mob_prista_zah_304>=0, immigrant_sim=True, okres=304)
+               - remove(filter=to_immigrate and mob_prista_zah_304<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_305>=0, align_abs(immigrant_score, mob_prista_zah_305, filter=age<=70), align_abs(0.0, -mob_prista_zah_305, filter=age<=70  and okres==305))  
+               - clone(filter=to_immigrate and mob_prista_zah_305>=0, immigrant_sim=True, okres=305)
+               - remove(filter=to_immigrate and mob_prista_zah_305<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_306>=0, align_abs(immigrant_score, mob_prista_zah_306, filter=age<=70), align_abs(0.0, -mob_prista_zah_306, filter=age<=70  and okres==306))  
+               - clone(filter=to_immigrate and mob_prista_zah_306>=0, immigrant_sim=True, okres=306)
+               - remove(filter=to_immigrate and mob_prista_zah_306<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_307>=0, align_abs(immigrant_score, mob_prista_zah_307, filter=age<=70), align_abs(0.0, -mob_prista_zah_307, filter=age<=70  and okres==307))  
+               - clone(filter=to_immigrate and mob_prista_zah_307>=0, immigrant_sim=True, okres=307)
+               - remove(filter=to_immigrate and mob_prista_zah_307<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_308>=0, align_abs(immigrant_score, mob_prista_zah_308, filter=age<=70), align_abs(0.0, -mob_prista_zah_308, filter=age<=70  and okres==308))  
+               - clone(filter=to_immigrate and mob_prista_zah_308>=0, immigrant_sim=True, okres=308)
+               - remove(filter=to_immigrate and mob_prista_zah_308<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_309>=0, align_abs(immigrant_score, mob_prista_zah_309, filter=age<=70), align_abs(0.0, -mob_prista_zah_309, filter=age<=70  and okres==309))  
+               - clone(filter=to_immigrate and mob_prista_zah_309>=0, immigrant_sim=True, okres=309)
+               - remove(filter=to_immigrate and mob_prista_zah_309<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_401>=0, align_abs(immigrant_score, mob_prista_zah_401, filter=age<=70), align_abs(0.0, -mob_prista_zah_401, filter=age<=70 and okres==401))  
+               - clone(filter=to_immigrate and mob_prista_zah_401>=0, immigrant_sim=True, okres=401)
+               - remove(filter=to_immigrate and mob_prista_zah_401<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_402>=0, align_abs(immigrant_score, mob_prista_zah_402, filter=age<=70), align_abs(0.0, -mob_prista_zah_402, filter=age<=70 and okres==402))  
+               - clone(filter=to_immigrate and mob_prista_zah_402>=0, immigrant_sim=True, okres=402)
+               - remove(filter=to_immigrate and mob_prista_zah_402<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_403>=0, align_abs(immigrant_score, mob_prista_zah_403, filter=age<=70), align_abs(0.0, -mob_prista_zah_403, filter=age<=70 and okres==403))  
+               - clone(filter=to_immigrate and mob_prista_zah_403>=0, immigrant_sim=True, okres=403)
+               - remove(filter=to_immigrate and mob_prista_zah_403<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_404>=0, align_abs(immigrant_score, mob_prista_zah_404, filter=age<=70), align_abs(0.0, -mob_prista_zah_404, filter=age<=70 and okres==404))  
+               - clone(filter=to_immigrate and mob_prista_zah_404>=0, immigrant_sim=True, okres=404)
+               - remove(filter=to_immigrate and mob_prista_zah_404<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_405>=0, align_abs(immigrant_score, mob_prista_zah_405, filter=age<=70), align_abs(0.0, -mob_prista_zah_405, filter=age<=70 and okres==405))  
+               - clone(filter=to_immigrate and mob_prista_zah_405>=0, immigrant_sim=True, okres=405)
+               - remove(filter=to_immigrate and mob_prista_zah_405<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_406>=0, align_abs(immigrant_score, mob_prista_zah_406, filter=age<=70), align_abs(0.0, -mob_prista_zah_406, filter=age<=70 and okres==406))  
+               - clone(filter=to_immigrate and mob_prista_zah_406>=0, immigrant_sim=True, okres=406)
+               - remove(filter=to_immigrate and mob_prista_zah_406<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_407>=0, align_abs(immigrant_score, mob_prista_zah_407, filter=age<=70), align_abs(0.0, -mob_prista_zah_407, filter=age<=70 and okres==407))  
+               - clone(filter=to_immigrate and mob_prista_zah_407>=0, immigrant_sim=True, okres=407)
+               - remove(filter=to_immigrate and mob_prista_zah_407<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_502>=0, align_abs(immigrant_score, mob_prista_zah_502, filter=age<=70), align_abs(0.0, -mob_prista_zah_502, filter=age<=70 and okres==502))  
+               - clone(filter=to_immigrate and mob_prista_zah_502>=0, immigrant_sim=True, okres=502)
+               - remove(filter=to_immigrate and mob_prista_zah_502<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_503>=0, align_abs(immigrant_score, mob_prista_zah_503, filter=age<=70), align_abs(0.0, -mob_prista_zah_503, filter=age<=70 and okres==503))  
+               - clone(filter=to_immigrate and mob_prista_zah_503>=0, immigrant_sim=True, okres=503)
+               - remove(filter=to_immigrate and mob_prista_zah_503<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_504>=0, align_abs(immigrant_score, mob_prista_zah_504, filter=age<=70), align_abs(0.0, -mob_prista_zah_504, filter=age<=70 and okres==504))  
+               - clone(filter=to_immigrate and mob_prista_zah_504>=0, immigrant_sim=True, okres=504)
+               - remove(filter=to_immigrate and mob_prista_zah_504<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_505>=0, align_abs(immigrant_score, mob_prista_zah_505, filter=age<=70), align_abs(0.0, -mob_prista_zah_505, filter=age<=70 and okres==505))  
+               - clone(filter=to_immigrate and mob_prista_zah_505>=0, immigrant_sim=True, okres=505)
+               - remove(filter=to_immigrate and mob_prista_zah_505<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_506>=0, align_abs(immigrant_score, mob_prista_zah_506, filter=age<=70), align_abs(0.0, -mob_prista_zah_506, filter=age<=70 and okres==506))  
+               - clone(filter=to_immigrate and mob_prista_zah_506>=0, immigrant_sim=True, okres=506)
+               - remove(filter=to_immigrate and mob_prista_zah_506<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_507>=0, align_abs(immigrant_score, mob_prista_zah_507, filter=age<=70), align_abs(0.0, -mob_prista_zah_507, filter=age<=70 and okres==507))  
+               - clone(filter=to_immigrate and mob_prista_zah_507>=0, immigrant_sim=True, okres=507)
+               - remove(filter=to_immigrate and mob_prista_zah_507<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_508>=0, align_abs(immigrant_score, mob_prista_zah_508, filter=age<=70), align_abs(0.0, -mob_prista_zah_508, filter=age<=70 and okres==508))  
+               - clone(filter=to_immigrate and mob_prista_zah_508>=0, immigrant_sim=True, okres=508)
+               - remove(filter=to_immigrate and mob_prista_zah_508<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_509>=0, align_abs(immigrant_score, mob_prista_zah_509, filter=age<=70), align_abs(0.0, -mob_prista_zah_509, filter=age<=70 and okres==509))  
+               - clone(filter=to_immigrate and mob_prista_zah_509>=0, immigrant_sim=True, okres=509)
+               - remove(filter=to_immigrate and mob_prista_zah_509<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_509>=0, align_abs(immigrant_score, mob_prista_zah_509, filter=age<=70), align_abs(0.0, -mob_prista_zah_509, filter=age<=70 and okres==509))  
+               - clone(filter=to_immigrate and mob_prista_zah_509>=0, immigrant_sim=True, okres=509)
+               - remove(filter=to_immigrate and mob_prista_zah_509<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_510>=0, align_abs(immigrant_score, mob_prista_zah_510, filter=age<=70), align_abs(0.0, -mob_prista_zah_510, filter=age<=70 and okres==510))  
+               - clone(filter=to_immigrate and mob_prista_zah_510>=0, immigrant_sim=True, okres=510)
+               - remove(filter=to_immigrate and mob_prista_zah_510<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_511>=0, align_abs(immigrant_score, mob_prista_zah_511, filter=age<=70), align_abs(0.0, -mob_prista_zah_511, filter=age<=70 and okres==511))  
+               - clone(filter=to_immigrate and mob_prista_zah_511>=0, immigrant_sim=True, okres=511)
+               - remove(filter=to_immigrate and mob_prista_zah_511<0)  
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_601>=0, align_abs(immigrant_score, mob_prista_zah_601, filter=age<=70), align_abs(0.0, -mob_prista_zah_601, filter=age<=70 and okres==601))  
+               - clone(filter=to_immigrate and mob_prista_zah_601>=0, immigrant_sim=True, okres=601)
+               - remove(filter=to_immigrate and mob_prista_zah_601<0)                 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_602>=0, align_abs(immigrant_score, mob_prista_zah_602, filter=age<=70), align_abs(0.0, -mob_prista_zah_602, filter=age<=70 and okres==602))  
+               - clone(filter=to_immigrate and mob_prista_zah_602>=0, immigrant_sim=True, okres=602)
+               - remove(filter=to_immigrate and mob_prista_zah_602<0)                 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_603>=0, align_abs(immigrant_score, mob_prista_zah_603, filter=age<=70), align_abs(0.0, -mob_prista_zah_603, filter=age<=70 and okres==603))  
+               - clone(filter=to_immigrate and mob_prista_zah_603>=0, immigrant_sim=True, okres=603)
+               - remove(filter=to_immigrate and mob_prista_zah_603<0)                 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_604>=0, align_abs(immigrant_score, mob_prista_zah_604, filter=age<=70), align_abs(0.0, -mob_prista_zah_604, filter=age<=70 and okres==604))  
+               - clone(filter=to_immigrate and mob_prista_zah_604>=0, immigrant_sim=True, okres=604)
+               - remove(filter=to_immigrate and mob_prista_zah_604<0)                 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_605>=0, align_abs(immigrant_score, mob_prista_zah_605, filter=age<=70), align_abs(0.0, -mob_prista_zah_605, filter=age<=70 and okres==605))  
+               - clone(filter=to_immigrate and mob_prista_zah_605>=0, immigrant_sim=True, okres=605)
+               - remove(filter=to_immigrate and mob_prista_zah_605<0)                 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_606>=0, align_abs(immigrant_score, mob_prista_zah_606, filter=age<=70), align_abs(0.0, -mob_prista_zah_606, filter=age<=70 and okres==606))  
+               - clone(filter=to_immigrate and mob_prista_zah_606>=0, immigrant_sim=True, okres=606)
+               - remove(filter=to_immigrate and mob_prista_zah_606<0)                 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_607>=0, align_abs(immigrant_score, mob_prista_zah_607, filter=age<=70), align_abs(0.0, -mob_prista_zah_607, filter=age<=70 and okres==607))  
+               - clone(filter=to_immigrate and mob_prista_zah_607>=0, immigrant_sim=True, okres=607)
+               - remove(filter=to_immigrate and mob_prista_zah_607<0)                 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_608>=0, align_abs(immigrant_score, mob_prista_zah_608, filter=age<=70), align_abs(0.0, -mob_prista_zah_608, filter=age<=70 and okres==608))  
+               - clone(filter=to_immigrate and mob_prista_zah_608>=0, immigrant_sim=True, okres=608)
+               - remove(filter=to_immigrate and mob_prista_zah_608<0)                 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_608>=0, align_abs(immigrant_score, mob_prista_zah_608, filter=age<=70), align_abs(0.0, -mob_prista_zah_608, filter=age<=70 and okres==608))  
+               - clone(filter=to_immigrate and mob_prista_zah_608>=0, immigrant_sim=True, okres=608)
+               - remove(filter=to_immigrate and mob_prista_zah_608<0)                 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_609>=0, align_abs(immigrant_score, mob_prista_zah_609, filter=age<=70), align_abs(0.0, -mob_prista_zah_609, filter=age<=70 and okres==609))  
+               - clone(filter=to_immigrate and mob_prista_zah_609>=0, immigrant_sim=True, okres=609)
+               - remove(filter=to_immigrate and mob_prista_zah_609<0)                 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_610>=0, align_abs(immigrant_score, mob_prista_zah_610, filter=age<=70), align_abs(0.0, -mob_prista_zah_610, filter=age<=70 and okres==610))  
+               - clone(filter=to_immigrate and mob_prista_zah_610>=0, immigrant_sim=True, okres=610)
+               - remove(filter=to_immigrate and mob_prista_zah_610<0)                 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_611>=0, align_abs(immigrant_score, mob_prista_zah_611, filter=age<=70), align_abs(0.0, -mob_prista_zah_611, filter=age<=70 and okres==611))  
+               - clone(filter=to_immigrate and mob_prista_zah_611>=0, immigrant_sim=True, okres=611)
+               - remove(filter=to_immigrate and mob_prista_zah_611<0)                 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_612>=0, align_abs(immigrant_score, mob_prista_zah_612, filter=age<=70), align_abs(0.0, -mob_prista_zah_612, filter=age<=70 and okres==612))  
+               - clone(filter=to_immigrate and mob_prista_zah_612>=0, immigrant_sim=True, okres=612)
+               - remove(filter=to_immigrate and mob_prista_zah_612<0)                 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_613>=0, align_abs(immigrant_score, mob_prista_zah_613, filter=age<=70), align_abs(0.0, -mob_prista_zah_613, filter=age<=70 and okres==613))  
+               - clone(filter=to_immigrate and mob_prista_zah_613>=0, immigrant_sim=True, okres=613)
+               - remove(filter=to_immigrate and mob_prista_zah_613<0)                 
+
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_701>=0, align_abs(immigrant_score, mob_prista_zah_701, filter=age<=70), align_abs(0.0, -mob_prista_zah_701, filter=age<=70 and okres==701))  
+               - clone(filter=to_immigrate and mob_prista_zah_701>=0, immigrant_sim=True, okres=701)
+               - remove(filter=to_immigrate and mob_prista_zah_701<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_702>=0, align_abs(immigrant_score, mob_prista_zah_702, filter=age<=70), align_abs(0.0, -mob_prista_zah_702, filter=age<=70 and okres==702))  
+               - clone(filter=to_immigrate and mob_prista_zah_702>=0, immigrant_sim=True, okres=702)
+               - remove(filter=to_immigrate and mob_prista_zah_702<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_703>=0, align_abs(immigrant_score, mob_prista_zah_703, filter=age<=70), align_abs(0.0, -mob_prista_zah_703, filter=age<=70 and okres==703))  
+               - clone(filter=to_immigrate and mob_prista_zah_703>=0, immigrant_sim=True, okres=703)
+               - remove(filter=to_immigrate and mob_prista_zah_703<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_704>=0, align_abs(immigrant_score, mob_prista_zah_704, filter=age<=70), align_abs(0.0, -mob_prista_zah_704, filter=age<=70 and okres==704))  
+               - clone(filter=to_immigrate and mob_prista_zah_704>=0, immigrant_sim=True, okres=704)
+               - remove(filter=to_immigrate and mob_prista_zah_704<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_705>=0, align_abs(immigrant_score, mob_prista_zah_705, filter=age<=70), align_abs(0.0, -mob_prista_zah_705, filter=age<=70 and okres==705))  
+               - clone(filter=to_immigrate and mob_prista_zah_705>=0, immigrant_sim=True, okres=705)
+               - remove(filter=to_immigrate and mob_prista_zah_705<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_706>=0, align_abs(immigrant_score, mob_prista_zah_706, filter=age<=70), align_abs(0.0, -mob_prista_zah_706, filter=age<=70 and okres==706))  
+               - clone(filter=to_immigrate and mob_prista_zah_706>=0, immigrant_sim=True, okres=706)
+               - remove(filter=to_immigrate and mob_prista_zah_706<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_707>=0, align_abs(immigrant_score, mob_prista_zah_707, filter=age<=70), align_abs(0.0, -mob_prista_zah_707, filter=age<=70 and okres==707))  
+               - clone(filter=to_immigrate and mob_prista_zah_707>=0, immigrant_sim=True, okres=707)
+               - remove(filter=to_immigrate and mob_prista_zah_707<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_708>=0, align_abs(immigrant_score, mob_prista_zah_708, filter=age<=70), align_abs(0.0, -mob_prista_zah_708, filter=age<=70 and okres==708))  
+               - clone(filter=to_immigrate and mob_prista_zah_708>=0, immigrant_sim=True, okres=708)
+               - remove(filter=to_immigrate and mob_prista_zah_708<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_709>=0, align_abs(immigrant_score, mob_prista_zah_709, filter=age<=70), align_abs(0.0, -mob_prista_zah_709, filter=age<=70 and okres==709))  
+               - clone(filter=to_immigrate and mob_prista_zah_709>=0, immigrant_sim=True, okres=709)
+               - remove(filter=to_immigrate and mob_prista_zah_709<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_710>=0, align_abs(immigrant_score, mob_prista_zah_710, filter=age<=70), align_abs(0.0, -mob_prista_zah_710, filter=age<=70 and okres==710))  
+               - clone(filter=to_immigrate and mob_prista_zah_710>=0, immigrant_sim=True, okres=710)
+               - remove(filter=to_immigrate and mob_prista_zah_710<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_711>=0, align_abs(immigrant_score, mob_prista_zah_711, filter=age<=70), align_abs(0.0, -mob_prista_zah_711, filter=age<=70 and okres==711))  
+               - clone(filter=to_immigrate and mob_prista_zah_711>=0, immigrant_sim=True, okres=711)
+               - remove(filter=to_immigrate and mob_prista_zah_711<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_712>=0, align_abs(immigrant_score, mob_prista_zah_712, filter=age<=70), align_abs(0.0, -mob_prista_zah_712, filter=age<=70 and okres==712))  
+               - clone(filter=to_immigrate and mob_prista_zah_712>=0, immigrant_sim=True, okres=712)
+               - remove(filter=to_immigrate and mob_prista_zah_712<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_713>=0, align_abs(immigrant_score, mob_prista_zah_713, filter=age<=70), align_abs(0.0, -mob_prista_zah_713, filter=age<=70 and okres==713))  
+               - clone(filter=to_immigrate and mob_prista_zah_713>=0, immigrant_sim=True, okres=713)
+               - remove(filter=to_immigrate and mob_prista_zah_713<0) 
+
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_801>=0, align_abs(immigrant_score, mob_prista_zah_801, filter=age<=70), align_abs(0.0, -mob_prista_zah_801, filter=age<=70 and okres==801))  
+               - clone(filter=to_immigrate and mob_prista_zah_801>=0, immigrant_sim=True, okres=801)
+               - remove(filter=to_immigrate and mob_prista_zah_801<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_802>=0, align_abs(immigrant_score, mob_prista_zah_802, filter=age<=70), align_abs(0.0, -mob_prista_zah_802, filter=age<=70 and okres==802))  
+               - clone(filter=to_immigrate and mob_prista_zah_802>=0, immigrant_sim=True, okres=802)
+               - remove(filter=to_immigrate and mob_prista_zah_802<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_803>=0, align_abs(immigrant_score, mob_prista_zah_803, filter=age<=70), align_abs(0.0, -mob_prista_zah_803, filter=age<=70 and okres==803))  
+               - clone(filter=to_immigrate and mob_prista_zah_803>=0, immigrant_sim=True, okres=803)
+               - remove(filter=to_immigrate and mob_prista_zah_803<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_804>=0, align_abs(immigrant_score, mob_prista_zah_804, filter=age<=70), align_abs(0.0, -mob_prista_zah_804, filter=age<=70 and okres==804))  
+               - clone(filter=to_immigrate and mob_prista_zah_804>=0, immigrant_sim=True, okres=804)
+               - remove(filter=to_immigrate and mob_prista_zah_804<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_805>=0, align_abs(immigrant_score, mob_prista_zah_805, filter=age<=70), align_abs(0.0, -mob_prista_zah_805, filter=age<=70 and okres==805))  
+               - clone(filter=to_immigrate and mob_prista_zah_805>=0, immigrant_sim=True, okres=805)
+               - remove(filter=to_immigrate and mob_prista_zah_805<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_806>=0, align_abs(immigrant_score, mob_prista_zah_806, filter=age<=70), align_abs(0.0, -mob_prista_zah_806, filter=age<=70 and okres==806))  
+               - clone(filter=to_immigrate and mob_prista_zah_806>=0, immigrant_sim=True, okres=806)
+               - remove(filter=to_immigrate and mob_prista_zah_806<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_807>=0, align_abs(immigrant_score, mob_prista_zah_807, filter=age<=70), align_abs(0.0, -mob_prista_zah_807, filter=age<=70 and okres==807))  
+               - clone(filter=to_immigrate and mob_prista_zah_807>=0, immigrant_sim=True, okres=807)
+               - remove(filter=to_immigrate and mob_prista_zah_807<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_808>=0, align_abs(immigrant_score, mob_prista_zah_808, filter=age<=70), align_abs(0.0, -mob_prista_zah_808, filter=age<=70 and okres==808))  
+               - clone(filter=to_immigrate and mob_prista_zah_808>=0, immigrant_sim=True, okres=808)
+               - remove(filter=to_immigrate and mob_prista_zah_808<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_809>=0, align_abs(immigrant_score, mob_prista_zah_809, filter=age<=70), align_abs(0.0, -mob_prista_zah_809, filter=age<=70 and okres==809))  
+               - clone(filter=to_immigrate and mob_prista_zah_809>=0, immigrant_sim=True, okres=809)
+               - remove(filter=to_immigrate and mob_prista_zah_809<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_810>=0, align_abs(immigrant_score, mob_prista_zah_810, filter=age<=70), align_abs(0.0, -mob_prista_zah_810, filter=age<=70 and okres==810))  
+               - clone(filter=to_immigrate and mob_prista_zah_810>=0, immigrant_sim=True, okres=810)
+               - remove(filter=to_immigrate and mob_prista_zah_810<0) 
+               - to_immigrate: False
+               - to_immigrate: if(mob_prista_zah_811>=0, align_abs(immigrant_score, mob_prista_zah_811, filter=age<=70), align_abs(0.0, -mob_prista_zah_811, filter=age<=70 and okres==811))  
+               - clone(filter=to_immigrate and mob_prista_zah_811>=0, immigrant_sim=True, okres=811)
+               - remove(filter=to_immigrate and mob_prista_zah_811<0) 
+
+               - age: if(immigrant_sim, choice([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85], [0.03046,0.08046,0.08046,0.08046,0.08046,0.01061,0.01061,0.01061,0.01061,0.01061,0.00323,0.00323,0.00323,0.00323,0.00323,0.00508,0.00508,0.00508,0.00508,0.00508,0.01341,0.01341,0.01341,0.01341,0.01341,0.01836,0.01836,0.01836,0.01836,0.01836,0.01788,0.01788,0.01788,0.01788,0.01788,0.0163,0.0163,0.0163,0.0163,0.0163,0.01304,0.01304,0.01304,0.01304,0.01304,0.00967,0.00967,0.00967,0.00967,0.00967,0.00673,0.00673,0.00673,0.00673,0.00673,0.00514,0.00514,0.00514,0.00514,0.00514,0.00425,0.00425,0.00425,0.00425,0.00425,0.00292,0.00292,0.00292,0.00292,0.00292,0.00142,0.00142,0.00142,0.00142,0.00142,0.0006,0.0006,0.0006,0.0006,0.0006,0.00052,0.00052,0.00052,0.00052,0.00052,0.0019]), age) 
+               
+               - okres_m: okres
+               - okres_m: if(okres==101 or okres==102 or okres==103 or okres==104 or okres==105, 100, okres_m)
+               - okres_m: if(okres==802 or okres==803 or okres==804 or okres==805, 800, okres_m)
+               
+               - immigrant: if(country_b!=1, True, False)
+               - immigrant: if(immigrant_sim, True, immigrant)
+                
+               - zmena_bydliska: if(okres_1y==okres, False, True) 
+               
+               - nace1y: nace
+               - qual1y: qual
+
+            nace1(): 
+               - nace: nace 
+               - nace1y: nace 
+               - qual: isco
+               - qual1y: qual
+
+            csv_output():
+#               - csv(period, groupby(period, sex, age, okres, period), fname='age_sex.csv', mode='a')
+#               - csv(period, groupby(period, age, okres_m, hatlev, status, period, filter=age<=40 and hatlev<=6), fname='hatlev_1.csv', mode='a')
+#               - csv(period, groupby(period, age, okres_m, hatlev, status, period, filter=age<=40 and hatlev>6 and hatlev<=12), fname='hatlev_2.csv', mode='a')
+#               - csv(period, groupby(period, age, okres_m, hatlev, status, period, filter=age<=40 and hatlev>12), fname='hatlev_3.csv', mode='a')
+
+#               - csv(period, groupby(period, sex, age, okres, status, hatlev,  period, filter=age>=0 and age<=25), fname='vystup_1.csv', mode='a')
+#               - csv(period, groupby(period, sex, age, okres, status, hatlev,  period, filter=age>=26 and age<=50), fname='vystup_2.csv', mode='a')
+#               - csv(period, groupby(period, sex, age, okres, status, hatlev,  period, filter=age>=51 and age<=75), fname='vystup_3.csv', mode='a')
+               - csv(period, groupby(period, sex, age, okres, status, hatlev,  period, filter=age>=76), fname='vystup_4.csv', mode='a')
+
+#               - csv(period, groupby(period, sex, age, absolvent, hatlev,  hatfield, period, filter=age>14 and age<42 and hatlev>=9), fname='absolvent.csv', mode='a')
+ 
+  
+simulation:
+   init: 
+        - person: [age1, nace1]
+   processes:   
+#        - person: [ageing, birth, death, mobilita_vnutorna, immigration, csv_output]
+        - person: [ageing, birth, death, mobilita_vnutorna, immigration]    
+   input:
+        path:   "INPUT_DATA"
+        file:   "cenzus.h5"
+
+   output:
+        path:   "OUTPUT_DATA"
+        file:   "simulation.h5"
+        
+   start_period: 2022
+    
+#   periods: 19
+   periods: 1   
+   random_seed: 1    
+            

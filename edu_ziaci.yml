@@ -1,0 +1,855 @@
+import: 
+     - premenne.yml
+     - demo_ziaci.yml
+
+entities: 
+     person: 
+         fields:
+            - hatfield1: {type: bool, initialdata: False}
+            - level: {type: bool, initialdata: False}
+            - field: {type: int, initialdata: False}
+            - hatlev: {type: int, initialdata: False}            
+            - hatfield: {type: int, initialdata: False}
+            - zostava_skolka: {type: bool, initialdata: False}
+            - zostava_skolka_spec: {type: bool, initialdata: False}
+            - zostava_prvy_stupen: {type: bool, initialdata: False}
+            - zostava_prvy_stupen_n: {type: bool, initialdata: False}
+            - zostava_druhy_stupen: {type: bool, initialdata: False}
+            - zostava_druhy_stupen_spec: {type: bool, initialdata: False}
+            - zostava_druhy_stupen_n: {type: bool, initialdata: False}
+            - zostava_gymnazium_8: {type: bool, initialdata: False}
+            - zostava_gymnazium_4: {type: bool, initialdata: False}
+            - zostava_konzervatoriu: {type: bool, initialdata: False}
+            - zostava_sos: {type: bool, initialdata: False}
+            - zostava_sss: {type: bool, initialdata: False}
+            - zostava_ine: {type: bool, initialdata: False}
+            - zostava_vys_1: {type: bool, initialdata: False}
+            - zostava_vys_2: {type: bool, initialdata: False}
+            - zostava_vys_1_2: {type: bool, initialdata: False}
+            - zostava_vys_3: {type: bool, initialdata: False}                        
+            - zostava_dokt: {type: bool, initialdata: False}
+            - vyber: {type: bool, initialdata: False}
+            - absolvent: {type: bool, initialdata: False}
+            
+         macros:
+            SKOLKA: hatlev==1
+            SKOLKA_spec: hatlev==2
+            PRVY_STUPEN: hatlev==3
+            PRVY_STUPEN_spec: hatlev==4
+            PRVY_STUPEN_n: hatlev==5
+            DRUHY_STUPEN: hatlev==6
+            DRUHY_STUPEN_spec: hatlev==7
+            DRUHY_STUPEN_n: hatlev==8
+            GYMNAZIA_8: hatlev==9
+            GYMNAZIA_4: hatlev==10
+            ODBORNE_SKOLY: hatlev==11
+            KONZERVATORIA: hatlev==12
+            SSS: hatlev==13
+            INE: hatlev==14
+            VYSOKA_SKOLA_1: hatlev==15
+            VYSOKA_SKOLA_2: hatlev==16
+            VYSOKA_SKOLA_1_2: hatlev==17
+            VYSOKA_SKOLA_3: hatlev==18
+            
+            
+            GRADUATIONAGE_skolka: 5
+            GRADUATIONAGE_prvy_stupen: 9
+            GRADUATIONAGE_druhy_stupen: 14
+            GRADUATIONAGE_gymnazia_8: 17
+            GRADUATIONAGE_gymnazia_4: 18
+            GRADUATIONAGE_odborne_skoly: 18
+            GRADUATIONAGE_konzervatoria: 18
+            GRADUATIONAGE_sss: 17
+            GRADUATIONAGE_ine: 18
+            GRADUATIONAGE_vysoke_skoly: 23
+            GRADUATIONAGE_vysoke_skoly_dok: 27
+
+######  legenda pre odbory vzdelania - hatfield
+# 0. bez udanie
+#1. Prírodné vedy
+#2. Technické vedy a náuky I
+#3. Technické vedy a náuky II
+#4. Poľnohosp.-lesnícke a veterinárne vedy a náuky
+#5. Zdravotníctvo
+#6. Spoločenské vedy, náuky a služby I
+#7. Spoločenské vedy, náuky a služby II
+#8. Vedy a náuky o kultúre a umení
+#9. Vojenské a bezpečnostné vedy a náuky
+#10. Učiteľské programy
+
+
+            
+         processes:               
+             edulev(): 
+               - hatlev: if(age<=1, -1, hatlev) 
+               
+               ###################### skolka_spec
+               - level: if(age==GRADUATIONAGE_skolka, align(0.0, 'skolka_5_spec.csv'), False)
+               - hatlev: if(age==GRADUATIONAGE_skolka and level, 2, hatlev)     
+             
+               - level: if(age==GRADUATIONAGE_skolka-1, align(0.0, 'skolka_4_spec.csv'), False)
+               - hatlev: if(age==GRADUATIONAGE_skolka-1 and level, 2, hatlev) 
+
+               - level: if(age==GRADUATIONAGE_skolka-2, align(0.0, 'skolka_3_spec.csv'), False)
+               - hatlev: if(age==GRADUATIONAGE_skolka-2 and level, 2, hatlev) 
+
+               - level: if(age==GRADUATIONAGE_skolka-3, align(0.0, 'skolka_2_spec.csv'), False)
+               - hatlev: if(age==GRADUATIONAGE_skolka-3 and level, 2, hatlev) 
+               
+               ###################### skolka
+               - level: if(age==GRADUATIONAGE_skolka, align(0.0, 'skolka_5.csv', leave=hatlev==2), False)
+               - hatlev: if(age==GRADUATIONAGE_skolka and level, 1, hatlev)     
+             
+               - level: if(age==GRADUATIONAGE_skolka-1, align(0.0, 'skolka_4.csv', leave=hatlev==2), False)
+               - hatlev: if(age==GRADUATIONAGE_skolka-1 and level, 1, hatlev) 
+
+               - level: if(age==GRADUATIONAGE_skolka-2, align(0.0, 'skolka_3.csv', leave=hatlev==2), False)
+               - hatlev: if(age==GRADUATIONAGE_skolka-2 and level, 1, hatlev) 
+
+               - level: if(age==GRADUATIONAGE_skolka-3, align(0.0, 'skolka_2.csv', leave=hatlev==2), False)
+               - hatlev: if(age==GRADUATIONAGE_skolka-3 and level, 1, hatlev) 
+               
+               # nejde do dalsieho stupna zo skolky - zostava skolka
+               - po_skolka: if(age> GRADUATIONAGE_skolka, age-GRADUATIONAGE_skolka, 0)
+           
+               - zostava_skolka_score_spec: if(zostava_skolka_spec,1,0)
+               - zostava_skolka_1y_spec: zostava_skolka_spec
+               - zostava_skolka_spec: False
+               - zostava_skolka_spec: if(po_skolka==1, align(zostava_skolka_score_spec, 'zostava_skolka_1_spec.csv'), zostava_skolka_spec)
+               - zostava_skolka_spec: if(po_skolka==2, align(zostava_skolka_score_spec, 'zostava_skolka_2_spec.csv', filter=zostava_skolka_1y_spec), zostava_skolka_spec)
+
+               - zostava_skolka_score: if(zostava_skolka,1,0)
+               - zostava_skolka_1y: zostava_skolka
+               - zostava_skolka: False
+               - zostava_skolka: if(po_skolka==1, align(zostava_skolka_score, 'zostava_skolka_1.csv', filter=zostava_skolka_spec==False), zostava_skolka)
+               - zostava_skolka: if(po_skolka==2, align(zostava_skolka_score, 'zostava_skolka_2.csv', filter=zostava_skolka_1y), zostava_skolka)
+               
+               ######################## prvy stupen
+               # vsetci maju stupen vzdelania v roku graduationage_skolka+1 nastaveny na 3
+               - hatlev: if(age==GRADUATIONAGE_skolka+1 and zostava_skolka==False and zostava_skolka_spec==False, 3, hatlev) 
+               # menime stupen vzdelania spat na 1 (2) v pripade, ze je este na skolke
+               - hatlev: if(age>=GRADUATIONAGE_skolka+1 and age<=GRADUATIONAGE_skolka+3 and zostava_skolka, 1, hatlev)
+               - hatlev: if(age>=GRADUATIONAGE_skolka+1 and age<=GRADUATIONAGE_skolka+3 and zostava_skolka_spec, 2, hatlev)
+               # v pripade, ze konecne odchadza zo skolky, menime stupen vzdelania na 3
+               - hatlev: if(age>=GRADUATIONAGE_skolka+1 and age<=GRADUATIONAGE_skolka+4 and hatlev==1 and zostava_skolka==False, 3, hatlev)
+               - hatlev: if(age>=GRADUATIONAGE_skolka+1 and age<=GRADUATIONAGE_skolka+4 and hatlev==2 and zostava_skolka_spec==False, 3, hatlev)
+
+               
+             
+               ################################ druhy stupen
+               - hatlev: if(age>=GRADUATIONAGE_prvy_stupen+1 and (hatlev==-1 or hatlev==3), 6, hatlev)
+
+               - po_druhom_stupni: if(age> GRADUATIONAGE_druhy_stupen, age-GRADUATIONAGE_druhy_stupen, 0)
+               - zostava_druhy_stupen_score: if(zostava_druhy_stupen,1,0)
+               - zostava_druhy_stupen_1y: zostava_druhy_stupen
+               - zostava_druhy_stupen: False
+               - zostava_druhy_stupen: if(po_druhom_stupni==1, align(zostava_druhy_stupen_score, 'zostava_druhy_stupen_1.csv', filter=hatlev==6), zostava_druhy_stupen)
+               - zostava_druhy_stupen: if(po_druhom_stupni==2, align(zostava_druhy_stupen_score, 'zostava_druhy_stupen_2.csv', filter=zostava_druhy_stupen_1y), zostava_druhy_stupen)
+               - zostava_druhy_stupen: if(po_druhom_stupni==3, align(zostava_druhy_stupen_score, 'zostava_druhy_stupen_3.csv', filter=zostava_druhy_stupen_1y), zostava_druhy_stupen) 
+
+
+               
+               # aka cast ide do specialnej skoly- prvy a druhy stupen
+               - zak_skola_spec_skore: if(hatlev==4 or hatlev==7,1,0)
+               - level: if(age==6 , align(zak_skola_spec_skore, 'zak_skola_spec_6.csv', leave=zostava_skolka or zostava_skolka_spec), False)
+               - hatlev: if(level, 4, hatlev)
+               - level: if(age==7 and hatlev>=3 and hatlev<=4, align(zak_skola_spec_skore, 'zak_skola_spec_7.csv', leave=zostava_skolka or zostava_skolka_spec), False)
+               - hatlev: if(level, 4, hatlev)
+               - level: if(age==8 and hatlev>=3 and hatlev<=4, align(zak_skola_spec_skore, 'zak_skola_spec_8.csv'), False)
+               - hatlev: if(level, 4, hatlev)
+               - level: if(age==9 and hatlev>=3 and hatlev<=4, align(zak_skola_spec_skore, 'zak_skola_spec_9.csv'), False)
+               - hatlev: if(level, 4, hatlev)               
+               - level: if(age==10 , align(zak_skola_spec_skore, 'zak_skola_spec_10.csv', leave=hatlev==8), False)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==11, align(zak_skola_spec_skore, 'zak_skola_spec_11.csv', leave=hatlev==8 or hatlev==9), False)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==12, align(zak_skola_spec_skore, 'zak_skola_spec_12.csv', leave=hatlev==8 or hatlev==9), False)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==13, align(zak_skola_spec_skore, 'zak_skola_spec_13.csv', leave=hatlev==8 or hatlev==9), False)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==14, align(zak_skola_spec_skore, 'zak_skola_spec_14.csv', leave=hatlev==8 or hatlev==9), False)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==15, align(zak_skola_spec_skore, 'zak_skola_spec_15.csv', leave=hatlev==8 or hatlev==9), False)
+               - zostava_druhy_stupen_spec: if(level, True, False)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==16 and hatlev>=6 and hatlev<=9, align(zak_skola_spec_skore, 'zak_skola_spec_16.csv', leave=hatlev==8 or hatlev==9), False)
+               - zostava_druhy_stupen_spec: if(level, True, zostava_druhy_stupen_spec)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==17 and hatlev>=6 and hatlev<=9, align(zak_skola_spec_skore, 'zak_skola_spec_17.csv', leave=hatlev==8 or hatlev==9), False)
+               - zostava_druhy_stupen_spec: if(level, True, zostava_druhy_stupen_spec)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==18 and hatlev>=6 and hatlev<=9, align(zak_skola_spec_skore, 'zak_skola_spec_18.csv', leave=hatlev==8 or hatlev==9), False)
+               - zostava_druhy_stupen_spec: if(level, True, zostava_druhy_stupen_spec)
+               - hatlev: if(level, 7, hatlev)  
+
+              # aka cast ide do specialnej skoly-nadane prvy a druhy stupen
+               - zak_skola_n_skore: if(hatlev==5 or hatlev==8,1,0)
+               - zak_skola_n_skore: if(zmena_bydliska, 0, zak_skola_n_skore)
+               - zak_skola_n_skore: zak_skola_n_skore+0.1*days
+               - level: if(age==6, align(zak_skola_n_skore, 'zak_skola_n_6.csv', leave=zostava_skolka or zostava_skolka_spec or hatlev==4), False)
+               - hatlev: if(level, 5, hatlev)
+               - level: if(age==7, align(zak_skola_n_skore, 'zak_skola_n_7.csv', leave=zostava_skolka or zostava_skolka_spec or hatlev==4), False)
+               - zostava_prvy_stupen_n: if(level, True, False) 
+               - hatlev: if(level, 5, hatlev)
+               - level: if(age==8, align(zak_skola_n_skore, 'zak_skola_n_8.csv', leave=hatlev==4), False)
+               - zostava_prvy_stupen_n: if(level, True, zostava_prvy_stupen_n) 
+               - hatlev: if(level, 5, hatlev)
+               - level: if(age==9, align(zak_skola_n_skore, 'zak_skola_n_9.csv', leave=hatlev==4), False)
+               - zostava_prvy_stupen_n: if(level, True, zostava_prvy_stupen_n)                
+               - hatlev: if(level, 5, hatlev)               
+               - level: if(age==10 , align(zak_skola_n_skore, 'zak_skola_n_10.csv', leave=hatlev==7 ), False)
+               - zostava_druhy_stupen_n: if(level, True, False)               
+               - hatlev: if(level, 8, hatlev)     
+               - level: if(age==11 , align(zak_skola_n_skore, 'zak_skola_n_11.csv', leave=hatlev==7 or hatlev==9 or hatlev==12), False)
+               - zostava_druhy_stupen_n: if(level, True, zostava_druhy_stupen_n)
+               - hatlev: if(level, 8, hatlev)     
+               - level: if(age==12 , align(zak_skola_n_skore, 'zak_skola_n_12.csv', leave=hatlev==7 or hatlev==9 or hatlev==12), False)
+               - zostava_druhy_stupen_n: if(level, True, zostava_druhy_stupen_n)
+               - hatlev: if(level, 8, hatlev)     
+               - level: if(age==13 , align(zak_skola_n_skore, 'zak_skola_n_13.csv', leave=hatlev==7 or hatlev==9 or hatlev==12), False)
+               - zostava_druhy_stupen_n: if(level, True, zostava_druhy_stupen_n)              
+               - hatlev: if(level, 8, hatlev)
+               - level: if(age==14 , align(zak_skola_n_skore, 'zak_skola_n_14.csv', leave=hatlev==7 or hatlev==9 or hatlev==10 or hatlev==12), False)
+               - zostava_druhy_stupen_n: if(level, True, zostava_druhy_stupen_n)               
+               - hatlev: if(level, 8, hatlev)     
+               - level: if(age==15 , align(zak_skola_n_skore, 'zak_skola_n_15.csv', leave=hatlev==7 or hatlev==9 or hatlev==10 or hatlev==12 or hatlev==13), False)
+               - zostava_druhy_stupen_n: if(level, True, zostava_druhy_stupen_n)
+               - hatlev: if(level, 8, hatlev)  
+               - hatlev: if(age>=GRADUATIONAGE_skolka and age<=GRADUATIONAGE_prvy_stupen and zostava_prvy_stupen_n==False and hatlev==5, 3, hatlev) 
+               - hatlev: if(age>=GRADUATIONAGE_prvy_stupen and age<=GRADUATIONAGE_druhy_stupen and zostava_druhy_stupen_n==False and hatlev==8, 6, hatlev) 
+
+               ################################# gymnazia 8 rocne
+                              
+               - gymnazium_score: if(hatlev==9, 1,0) 
+               - level: if(age==GRADUATIONAGE_prvy_stupen+2, align(gymnazium_score, 'gymnazium_8_1.csv', leave=hatlev==7 or hatlev==8), False)
+               - hatlev: if(level, 9, hatlev)
+               - level: if(age==GRADUATIONAGE_prvy_stupen+3, align(gymnazium_score, 'gymnazium_8_2.csv', take=hatlev==9, leave=hatlev==7 or hatlev==8 ), False)
+               - hatlev: if(level, 9, hatlev)
+
+               
+               - po_gymnazium_8: if(age> GRADUATIONAGE_gymnazia_8, age-GRADUATIONAGE_gymnazia_8, 0)
+               - zostava_gymnazium_8_score: if(zostava_gymnazium_8,1,0)
+               - zostava_gymnazium_8_1y: zostava_gymnazium_8
+               - zostava_gymnazium_8: False
+               - zostava_gymnazium_8: if(po_gymnazium_8==1, align(zostava_gymnazium_8_score, 'zostava_gymnazium_8_1.csv', filter=hatlev==9), zostava_gymnazium_8)
+               - zostava_gymnazium_8: if(po_gymnazium_8==2, align(zostava_gymnazium_8_score, 'zostava_gymnazium_8_2.csv', filter=zostava_gymnazium_8_1y), zostava_gymnazium_8)
+
+               
+               ################################ gymnazia 4 rocne
+               - gymnazium_score: if(hatlev==9 or hatlev==10, 1,0)
+               - level: if(age==GRADUATIONAGE_druhy_stupen, align(gymnazium_score, 'gymnazium_4_1.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 10, hatlev)
+               - level: if(age==GRADUATIONAGE_druhy_stupen+1, align(gymnazium_score, 'gymnazium_4_2.csv', take=hatlev==10, leave=hatlev==7 or hatlev==8 or hatlev==9 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 10, hatlev)               
+               - level: if(age==GRADUATIONAGE_druhy_stupen+2, align(gymnazium_score, 'gymnazium_4_3.csv', take=hatlev==10, leave=hatlev==7 or hatlev==8 or hatlev==9 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 10, hatlev)               
+
+               
+               - po_gymnazium_4: if(age> GRADUATIONAGE_gymnazia_4, age-GRADUATIONAGE_gymnazia_4, 0)
+               - zostava_gymnazium_4_score: if(zostava_gymnazium_4,1,0)
+               - zostava_gymnazium_4_1y: zostava_gymnazium_4
+               - zostava_gymnazium_4: False
+               - zostava_gymnazium_4: if(age==18 and hatlev==10, True, zostava_gymnazium_4) 
+               - zostava_gymnazium_4: if(po_gymnazium_4==1, align(zostava_gymnazium_4_score, 'zostava_gymnazium_4_1.csv', filter=hatlev==10), zostava_gymnazium_4)
+               - zostava_gymnazium_4: if(po_gymnazium_4==2, align(zostava_gymnazium_4_score, 'zostava_gymnazium_4_2.csv', filter=zostava_gymnazium_4_1y), zostava_gymnazium_4)
+               - zostava_gymnazium_4: if(po_gymnazium_4==3, align(zostava_gymnazium_4_score, 'zostava_gymnazium_4_3.csv', filter=zostava_gymnazium_4_1y), zostava_gymnazium_4)
+
+               
+               ################################ konzervatoria 
+               - konzervatoria_score: if(hatlev==12, 1,0)
+               - level: if(age==11 , align(konzervatoria_score, 'konzervatorium_11.csv', leave=hatlev==7 or hatlev==8 or hatlev==9), False)
+               - hatlev: if(level, 12, hatlev)
+               - level: if(age==12 , align(konzervatoria_score, 'konzervatorium_12.csv', leave=hatlev==7 or hatlev==8 or hatlev==9), False)
+               - hatlev: if(level, 12, hatlev)
+               - level: if(age==13 , align(konzervatoria_score, 'konzervatorium_13.csv', leave=hatlev==7 or hatlev==8 or hatlev==9), False)
+               - hatlev: if(level, 12, hatlev)
+               - level: if(age==14 , align(konzervatoria_score, 'konzervatorium_14.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10), False)
+               - hatlev: if(level, 12, hatlev)               
+               - level: if(age==15 , align(konzervatoria_score, 'konzervatorium_15.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10), False)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==16 , align(konzervatoria_score, 'konzervatorium_16.csv', leave=hatlev==7 or hatlev==9 or hatlev==10), False)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==17 , align(konzervatoria_score, 'konzervatorium_17.csv', leave=hatlev==7 or hatlev==9 or hatlev==10), False)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==18 , align(konzervatoria_score, 'konzervatorium_18.csv', leave=hatlev==7 or hatlev==9 or hatlev==10), False)
+               - zostava_konzervatoriu: if(level, True, False)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==19 , align(konzervatoria_score, 'konzervatorium_19.csv', leave=hatlev==7 or hatlev==9 or hatlev==10), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==20 , align(konzervatoria_score, 'konzervatorium_20.csv', leave=hatlev==10), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==21 , align(konzervatoria_score, 'konzervatorium_21.csv', leave=hatlev==10), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==22 , align(konzervatoria_score, 'konzervatorium_22.csv', leave=hatlev==10), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==23 , align(konzervatoria_score, 'konzervatorium_23.csv', leave=hatlev==10), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)  
+               - level: if(age==24 , align(konzervatoria_score, 'konzervatorium_24.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev) 
+               - level: if(age==25 , align(konzervatoria_score, 'konzervatorium_25.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)    
+               - level: if(age==26 , align(konzervatoria_score, 'konzervatorium_26.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)      
+               - level: if(age==27 , align(konzervatoria_score, 'konzervatorium_27.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)      
+               - level: if(age==28 , align(konzervatoria_score, 'konzervatorium_28.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)      
+               - level: if(age==29 , align(konzervatoria_score, 'konzervatorium_29.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)      
+               - level: if(age==30 , align(konzervatoria_score, 'konzervatorium_30.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)      
+               - level: if(age==31 , align(konzervatoria_score, 'konzervatorium_31.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)      
+               - level: if(age==32 , align(konzervatoria_score, 'konzervatorium_32.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)      
+               - level: if(age==33 , align(konzervatoria_score, 'konzervatorium_33.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)      
+               - level: if(age==34 , align(konzervatoria_score, 'konzervatorium_34.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)      
+               - level: if(age==35 , align(konzervatoria_score, 'konzervatorium_35.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)      
+               - level: if(age==36 , align(konzervatoria_score, 'konzervatorium_36.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)      
+               - level: if(age==37 , align(konzervatoria_score, 'konzervatorium_37.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)      
+               - level: if(age==38 , align(konzervatoria_score, 'konzervatorium_38.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)      
+               - level: if(age==39 , align(konzervatoria_score, 'konzervatorium_39.csv'), False)
+               - zostava_konzervatoriu: if(level, True, zostava_konzervatoriu)
+               - hatlev: if(level, 12, hatlev)      
+
+               
+               
+               ################################ sss 
+               - sss_score: if(hatlev==13, 1,0)              
+               - level: if(age==15 , align(sss_score, 'sss_15.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==12), False)
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==16 , align(sss_score, 'sss_16.csv', leave=hatlev==7 or hatlev==9 or hatlev==10 or hatlev==12), False)
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==17 , align(sss_score, 'sss_17.csv', leave=hatlev==7 or hatlev==9 or hatlev==10 or hatlev==12), False)
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==18 , align(sss_score, 'sss_18.csv', leave=hatlev==7 or hatlev==9 or hatlev==10 or hatlev==12), False)
+               - zostava_sss: if(level, True, False)   
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==19 , align(sss_score, 'sss_19.csv', leave=hatlev==7 or hatlev==9 or hatlev==10 or hatlev==12), False)
+               - zostava_sss: if(level, True, zostava_sss)
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==20 , align(sss_score, 'sss_20.csv', leave=hatlev==10 or hatlev==12), False)
+               - zostava_sss: if(level, True, zostava_sss)
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==21 , align(sss_score, 'sss_21.csv', leave=hatlev==10 or hatlev==12), False)
+               - zostava_sss: if(level, True, zostava_sss)               
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==22 , align(sss_score, 'sss_22.csv', leave=hatlev==10 or hatlev==12), False)
+               - zostava_sss: if(level, True, zostava_sss)               
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==23 , align(sss_score, 'sss_23.csv', leave=hatlev==10 or hatlev==12), False)
+               - zostava_sss: if(level, True, zostava_sss)               
+               - hatlev: if(level, 13, hatlev)  
+               - level: if(age==24 , align(sss_score, 'sss_24.csv', leave=hatlev==12), False)
+               - zostava_sss: if(level, True, zostava_sss)               
+               - hatlev: if(level, 13, hatlev) 
+               - level: if(age==25 , align(sss_score, 'sss_25.csv', leave=hatlev==12), False)
+               - zostava_sss: if(level, True, zostava_sss)               
+               - hatlev: if(level, 13, hatlev)                 
+
+
+               ################################ ine skoly
+               - ine_score: if(hatlev==14, 1,0)
+               - level: if(age==14, align(ine_score, 'ine_1.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 14, hatlev)
+               - level: if(age==15, align(ine_score, 'ine_2.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 14, hatlev)               
+               - level: if(age==16, align(ine_score, 'ine_3.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 14, hatlev)               
+               - level: if(age==17, align(ine_score, 'ine_4.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 14, hatlev)
+               - level: if(age==18, align(ine_score, 'ine_5.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 14, hatlev)
+               
+               - po_ine: if(age> GRADUATIONAGE_ine, age-GRADUATIONAGE_ine, 0)
+               - zostava_ine_score: if(zostava_ine,1,0)
+               - zostava_ine_1y: zostava_ine
+               - zostava_ine: False
+               - zostava_ine: if(age==18 and hatlev==14, True, False)
+               - zostava_ine: if(po_ine==1, align(zostava_ine_score, 'zostava_ine_1.csv', filter=hatlev==14), zostava_ine)
+               - zostava_ine: if(po_ine==2, align(zostava_ine_score, 'zostava_ine_2.csv', filter=zostava_ine_1y), zostava_ine)
+               - zostava_ine: if(po_ine==3, align(zostava_ine_score, 'zostava_ine_3.csv', filter=zostava_ine_1y), zostava_ine)
+
+
+               ################################ sos 
+               - odborne_score: if(hatlev==11, 1,0)
+               - level: if(age==14 , align(odborne_score, 'sos_14.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 11, hatlev)
+               - level: if(age==15 , align(odborne_score, 'sos_15_19.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 11, hatlev)
+               - okres_m: if(level, choice([100, 106, 107, 108, 201, 202, 203, 204, 205, 206, 207, 301, 302, 303, 304, 305, 306, 307, 308, 309, 401, 402, 403, 404, 405, 406, 407, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 801, 800, 806, 807, 808, 809, 810, 811], [sos_o_15_100, sos_o_15_106, sos_o_15_107, sos_o_15_108, sos_o_15_201, sos_o_15_202, sos_o_15_203, sos_o_15_204, sos_o_15_205, sos_o_15_206, sos_o_15_207, sos_o_15_301, sos_o_15_302, sos_o_15_303, sos_o_15_304, sos_o_15_305, sos_o_15_306, sos_o_15_307, sos_o_15_308, sos_o_15_309, sos_o_15_401, sos_o_15_402, sos_o_15_403, sos_o_15_404, sos_o_15_405, sos_o_15_406, sos_o_15_407, sos_o_15_501, sos_o_15_502, sos_o_15_503, sos_o_15_504, sos_o_15_505, sos_o_15_506, sos_o_15_507, sos_o_15_508, sos_o_15_509, sos_o_15_510, sos_o_15_511, sos_o_15_601, sos_o_15_602, sos_o_15_603, sos_o_15_604, sos_o_15_605, sos_o_15_606, sos_o_15_607, sos_o_15_608, sos_o_15_609, sos_o_15_610, sos_o_15_611, sos_o_15_612, sos_o_15_613, sos_o_15_701, sos_o_15_702, sos_o_15_703, sos_o_15_704, sos_o_15_705, sos_o_15_706, sos_o_15_707, sos_o_15_708, sos_o_15_709, sos_o_15_710, sos_o_15_711, sos_o_15_712, sos_o_15_713, sos_o_15_801, sos_o_15_800, sos_o_15_806, sos_o_15_807, sos_o_15_808, sos_o_15_809, sos_o_15_810, sos_o_15_811]), okres_m)
+               - level: if(age==16 , align(odborne_score, 'sos_15_19.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 11, hatlev)
+               - okres_m: if(level, choice([100, 106, 107, 108, 201, 202, 203, 204, 205, 206, 207, 301, 302, 303, 304, 305, 306, 307, 308, 309, 401, 402, 403, 404, 405, 406, 407, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 801, 800, 806, 807, 808, 809, 810, 811], [sos_o_16_100, sos_o_16_106, sos_o_16_107, sos_o_16_108, sos_o_16_201, sos_o_16_202, sos_o_16_203, sos_o_16_204, sos_o_16_205, sos_o_16_206, sos_o_16_207, sos_o_16_301, sos_o_16_302, sos_o_16_303, sos_o_16_304, sos_o_16_305, sos_o_16_306, sos_o_16_307, sos_o_16_308, sos_o_16_309, sos_o_16_401, sos_o_16_402, sos_o_16_403, sos_o_16_404, sos_o_16_405, sos_o_16_406, sos_o_16_407, sos_o_16_501, sos_o_16_502, sos_o_16_503, sos_o_16_504, sos_o_16_505, sos_o_16_506, sos_o_16_507, sos_o_16_508, sos_o_16_509, sos_o_16_510, sos_o_16_511, sos_o_16_601, sos_o_16_602, sos_o_16_603, sos_o_16_604, sos_o_16_605, sos_o_16_606, sos_o_16_607, sos_o_16_608, sos_o_16_609, sos_o_16_610, sos_o_16_611, sos_o_16_612, sos_o_16_613, sos_o_16_701, sos_o_16_702, sos_o_16_703, sos_o_16_704, sos_o_16_705, sos_o_16_706, sos_o_16_707, sos_o_16_708, sos_o_16_709, sos_o_16_710, sos_o_16_711, sos_o_16_712, sos_o_16_713, sos_o_16_801, sos_o_16_800, sos_o_16_806, sos_o_16_807, sos_o_16_808, sos_o_16_809, sos_o_16_810, sos_o_16_811]), okres_m)
+               - level: if(age==17 , align(odborne_score, 'sos_15_19.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 11, hatlev)               
+               - okres_m: if(level, choice([100, 106, 107, 108, 201, 202, 203, 204, 205, 206, 207, 301, 302, 303, 304, 305, 306, 307, 308, 309, 401, 402, 403, 404, 405, 406, 407, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 801, 800, 806, 807, 808, 809, 810, 811], [sos_o_17_100, sos_o_17_106, sos_o_17_107, sos_o_17_108, sos_o_17_201, sos_o_17_202, sos_o_17_203, sos_o_17_204, sos_o_17_205, sos_o_17_206, sos_o_17_207, sos_o_17_301, sos_o_17_302, sos_o_17_303, sos_o_17_304, sos_o_17_305, sos_o_17_306, sos_o_17_307, sos_o_17_308, sos_o_17_309, sos_o_17_401, sos_o_17_402, sos_o_17_403, sos_o_17_404, sos_o_17_405, sos_o_17_406, sos_o_17_407, sos_o_17_501, sos_o_17_502, sos_o_17_503, sos_o_17_504, sos_o_17_505, sos_o_17_506, sos_o_17_507, sos_o_17_508, sos_o_17_509, sos_o_17_510, sos_o_17_511, sos_o_17_601, sos_o_17_602, sos_o_17_603, sos_o_17_604, sos_o_17_605, sos_o_17_606, sos_o_17_607, sos_o_17_608, sos_o_17_609, sos_o_17_610, sos_o_17_611, sos_o_17_612, sos_o_17_613, sos_o_17_701, sos_o_17_702, sos_o_17_703, sos_o_17_704, sos_o_17_705, sos_o_17_706, sos_o_17_707, sos_o_17_708, sos_o_17_709, sos_o_17_710, sos_o_17_711, sos_o_17_712, sos_o_17_713, sos_o_17_801, sos_o_17_800, sos_o_17_806, sos_o_17_807, sos_o_17_808, sos_o_17_809, sos_o_17_810, sos_o_17_811]), okres_m)
+               - level: if(age==18 , align(odborne_score, 'sos_15_19.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14 or zostava_druhy_stupen), False)
+               - zostava_sos: if(level, True, False)
+               - hatlev: if(level, 11, hatlev)     
+               - okres_m: if(level, choice([100, 106, 107, 108, 201, 202, 203, 204, 205, 206, 207, 301, 302, 303, 304, 305, 306, 307, 308, 309, 401, 402, 403, 404, 405, 406, 407, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 801, 800, 806, 807, 808, 809, 810, 811], [sos_o_18_100, sos_o_18_106, sos_o_18_107, sos_o_18_108, sos_o_18_201, sos_o_18_202, sos_o_18_203, sos_o_18_204, sos_o_18_205, sos_o_18_206, sos_o_18_207, sos_o_18_301, sos_o_18_302, sos_o_18_303, sos_o_18_304, sos_o_18_305, sos_o_18_306, sos_o_18_307, sos_o_18_308, sos_o_18_309, sos_o_18_401, sos_o_18_402, sos_o_18_403, sos_o_18_404, sos_o_18_405, sos_o_18_406, sos_o_18_407, sos_o_18_501, sos_o_18_502, sos_o_18_503, sos_o_18_504, sos_o_18_505, sos_o_18_506, sos_o_18_507, sos_o_18_508, sos_o_18_509, sos_o_18_510, sos_o_18_511, sos_o_18_601, sos_o_18_602, sos_o_18_603, sos_o_18_604, sos_o_18_605, sos_o_18_606, sos_o_18_607, sos_o_18_608, sos_o_18_609, sos_o_18_610, sos_o_18_611, sos_o_18_612, sos_o_18_613, sos_o_18_701, sos_o_18_702, sos_o_18_703, sos_o_18_704, sos_o_18_705, sos_o_18_706, sos_o_18_707, sos_o_18_708, sos_o_18_709, sos_o_18_710, sos_o_18_711, sos_o_18_712, sos_o_18_713, sos_o_18_801, sos_o_18_800, sos_o_18_806, sos_o_18_807, sos_o_18_808, sos_o_18_809, sos_o_18_810, sos_o_18_811]), okres_m)
+               - level: if(age==19 , align(odborne_score, 'sos_15_19.csv', leave=hatlev==9 or hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14), False)
+               - zostava_sos: if(level, True, zostava_sos)
+               - hatlev: if(level, 11, hatlev)     
+               - okres_m: if(level, choice([100, 106, 107, 108, 201, 202, 203, 204, 205, 206, 207, 301, 302, 303, 304, 305, 306, 307, 308, 309, 401, 402, 403, 404, 405, 406, 407, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 801, 800, 806, 807, 808, 809, 810, 811], [sos_o_19_100, sos_o_19_106, sos_o_19_107, sos_o_19_108, sos_o_19_201, sos_o_19_202, sos_o_19_203, sos_o_19_204, sos_o_19_205, sos_o_19_206, sos_o_19_207, sos_o_19_301, sos_o_19_302, sos_o_19_303, sos_o_19_304, sos_o_19_305, sos_o_19_306, sos_o_19_307, sos_o_19_308, sos_o_19_309, sos_o_19_401, sos_o_19_402, sos_o_19_403, sos_o_19_404, sos_o_19_405, sos_o_19_406, sos_o_19_407, sos_o_19_501, sos_o_19_502, sos_o_19_503, sos_o_19_504, sos_o_19_505, sos_o_19_506, sos_o_19_507, sos_o_19_508, sos_o_19_509, sos_o_19_510, sos_o_19_511, sos_o_19_601, sos_o_19_602, sos_o_19_603, sos_o_19_604, sos_o_19_605, sos_o_19_606, sos_o_19_607, sos_o_19_608, sos_o_19_609, sos_o_19_610, sos_o_19_611, sos_o_19_612, sos_o_19_613, sos_o_19_701, sos_o_19_702, sos_o_19_703, sos_o_19_704, sos_o_19_705, sos_o_19_706, sos_o_19_707, sos_o_19_708, sos_o_19_709, sos_o_19_710, sos_o_19_711, sos_o_19_712, sos_o_19_713, sos_o_19_801, sos_o_19_800, sos_o_19_806, sos_o_19_807, sos_o_19_808, sos_o_19_809, sos_o_19_810, sos_o_19_811]), okres_m)
+               - level: if(age==20 , align(odborne_score, 'sos_20.csv', leave=hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14), False)
+               - zostava_sos: if(level, True, zostava_sos)               
+               - hatlev: if(level, 11, hatlev)     
+               - level: if(age==21 , align(odborne_score, 'sos_21.csv', leave=hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14), False)
+               - zostava_sos: if(level, True, zostava_sos)                 
+               - hatlev: if(level, 11, hatlev)     
+               - level: if(age==22 , align(odborne_score, 'sos_22.csv', leave=hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev)     
+               - level: if(age==23 , align(odborne_score, 'sos_23.csv', leave=hatlev==12 or hatlev==13 or hatlev==14), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev)     
+               - level: if(age==24 , align(odborne_score, 'sos_24.csv', leave=hatlev==12 or hatlev==13 or hatlev==14), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev)     
+               - level: if(age==25 , align(odborne_score, 'sos_25.csv', leave=hatlev==12 or hatlev==13 or hatlev==14), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev)     
+               - level: if(age==26 , align(odborne_score, 'sos_26.csv'), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev)  
+               - level: if(age==27 , align(odborne_score, 'sos_27.csv'), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev) 
+               - level: if(age==28 , align(odborne_score, 'sos_28.csv'), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev)                
+               - level: if(age==29 , align(odborne_score, 'sos_29.csv'), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev)   
+
+               
+               - prvy_stupen_: if(age>GRADUATIONAGE_skolka and age<=GRADUATIONAGE_prvy_stupen and hatlev==-1, True, False)
+               - hatlev: if(prvy_stupen_,3,hatlev)               
+
+               - hatlev: if(age>=6 and age<=9 and hatlev>=6, 3, hatlev)
+               - hatlev: if(age>=10 and hatlev<=5, 6, hatlev) 
+
+               ################################ vysoke skoly
+               - vs_1_score: if(zostava_vys_1, 1,0)
+## mozno upravit skore pre 2. stupen, aby bolo menej absolventov
+               - vs_2_score: if(zostava_vys_2, 1 ,0)
+#               - vs_2_score: 0.0
+#               - vs_2_score: if(zostava_vys_1, vs_2_score+0.3 ,vs_2_score)
+#               - vs_2_score: if(zostava_vys_2, vs_2_score+1 , vs_2_score)
+               - vs_1_2_score: if(zostava_vys_1_2, 1,0)
+               - vs_3_score: if(zostava_vys_3, 1,0)               
+               - vyber: if(age>=18 and age<=39 ,True, False)
+               - vyber: if(hatlev==7 and zostava_druhy_stupen_spec==True, False, vyber)
+               - vyber: if(hatlev==9 and zostava_gymnazium_8==True, False, vyber)
+               - vyber: if(hatlev==10 and zostava_gymnazium_4==True, False, vyber)
+               - vyber: if(hatlev==11 and zostava_sos==True, False, vyber)
+               - vyber: if(hatlev==12 and zostava_konzervatoriu==True, False, vyber)
+               - vyber: if(hatlev==13 and zostava_sss==True, False, vyber)
+               - vyber: if(hatlev==14 and zostava_ine==True, False, vyber)    
+                ################################ stupne vs
+               - level: if(age>=18 and age<=39 , align(vs_1_score, 'vs_1.csv', leave=vyber==False), False)
+               - zostava_vys_1: if(level, True, False)
+               - hatlev: if(level, 15, hatlev)
+
+               - vyber: if(zostava_vys_1, False, vyber)
+               - vs_2_score: if(zostava_vys_1, 1, vs_2_score)
+               - level: if(age>=21 and age<=39 , align(vs_2_score, 'vs_2.csv', leave=vyber==False), False)
+               - zostava_vys_2: if(level, True, False)
+               - hatlev: if(level, 16, hatlev)               
+               
+               - vyber: if(zostava_vys_2, False, vyber)
+               - vs_1_2_score: if(zostava_vys_1 or zostava_vys_2, 0, vs_1_2_score)
+               - level: if(age>=18 and age<=39 , align(vs_1_2_score, 'vs_1_2.csv', leave=vyber==False), False)
+               - zostava_vys_1_2: if(level, True, False)
+               - hatlev: if(level, 17, hatlev)
+
+               - vyber: if(zostava_vys_1_2, False, vyber)
+               - vs_3_score: if(zostava_vys_1 or zostava_vys_2 or zostava_vys_1_2, 0, vs_3_score)
+               - level: if(age>=24 and age<=39 , align(vs_3_score, 'vs_3.csv', leave=vyber==False) , False)
+               - zostava_vys_3: if(level, True, False)
+               - hatlev: if(level, 18, hatlev)              
+               
+             edufield():                                 
+               - hatfield: if(age<=GRADUATIONAGE_druhy_stupen and GYMNAZIA_8==False, 0, hatfield)    
+               - hatfield: if(age==GRADUATIONAGE_prvy_stupen+1 and GYMNAZIA_8, choice([0,1,2,3,4,5,6,7,8,9,10], [GF0, GF1, GF2, GF3, GF4, GF5, GF6, GF7, GF8, GF9, GF10]), hatfield)
+               - hatfield: if(age==GRADUATIONAGE_druhy_stupen+1 and GYMNAZIA_4, choice([0,1,2,3,4,5,6,7,8,9,10], [GF0, GF1, GF2, GF3, GF4, GF5, GF6, GF7, GF8, GF9, GF10]), hatfield)
+               - hatfield: if(age==GRADUATIONAGE_druhy_stupen+1 and ODBORNE_SKOLY, choice([0,1,2,3,4,5,6,7,8,9,10], [OF0, OF1, OF2, OF3, OF4, OF5, OF6, OF7, OF8, OF9, OF10]), hatfield)
+               - hatfield: if(age==GRADUATIONAGE_druhy_stupen+1 and KONZERVATORIA, choice([0,1,2,3,4,5,6,7,8,9,10], [KF0, KF1, KF2, KF3, KF4, KF5, KF6, KF7, KF8, KF9, KF10]), hatfield)
+               - hatfield: if(age==GRADUATIONAGE_druhy_stupen+1 and INE, choice([0,1,2,3,4,5,6,7,8,9,10], [IF0, IF1, IF2, IF3, IF4, IF5, IF6, IF7, IF8, IF9, IF10]), hatfield)
+               - hatfield: if((age==GRADUATIONAGE_gymnazia_8+1 and VYSOKA_SKOLA_1) or (age==GRADUATIONAGE_gymnazia_4+1 and VYSOKA_SKOLA_1) or (age==GRADUATIONAGE_odborne_skoly+1 and VYSOKA_SKOLA_1) or (age==GRADUATIONAGE_konzervatoria+1 and VYSOKA_SKOLA_1) or (age==GRADUATIONAGE_ine+1 and VYSOKA_SKOLA_1), choice([0,1,2,3,4,5,6,7,8,9,10], [VF0, VF1, VF2, VF3, VF4, VF5, VF6, VF7, VF8, VF9, VF10]), hatfield)
+               - hatfield: if(age==GRADUATIONAGE_vysoke_skoly+1 and VYSOKA_SKOLA_3, choice([0,1,2,3,4,5,6,7,8,9,10], [DF0, DF1, DF2, DF3, DF4, DF5, DF6, DF7, DF8, DF9, DF10]), hatfield)
+
+             edufield_init():                                 
+               - hatfield: if(age<=GRADUATIONAGE_druhy_stupen and age<=GRADUATIONAGE_gymnazia_8 and GYMNAZIA_8==False, 0, hatfield)    
+               - hatfield: if(age>=GRADUATIONAGE_prvy_stupen+1 and age<=GRADUATIONAGE_gymnazia_8 and GYMNAZIA_8, choice([0,1,2,3,4,5,6,7,8,9,10], [GF0, GF1, GF2, GF3, GF4, GF5, GF6, GF7, GF8, GF9, GF10]), hatfield)
+               - hatfield: if(age>=GRADUATIONAGE_druhy_stupen+1 and age<=GRADUATIONAGE_gymnazia_4 and GYMNAZIA_4, choice([0,1,2,3,4,5,6,7,8,9,10], [GF0, GF1, GF2, GF3, GF4, GF5, GF6, GF7, GF8, GF9, GF10]), hatfield)
+               - hatfield: if(age>=GRADUATIONAGE_druhy_stupen+1 and age<=GRADUATIONAGE_odborne_skoly and ODBORNE_SKOLY, choice([0,1,2,3,4,5,6,7,8,9,10], [OF0, OF1, OF2, OF3, OF4, OF5, OF6, OF7, OF8, OF9, OF10]), hatfield)
+               - hatfield: if(age>=GRADUATIONAGE_druhy_stupen+1 and age<=GRADUATIONAGE_konzervatoria and KONZERVATORIA, choice([0,1,2,3,4,5,6,7,8,9,10], [KF0, KF1, KF2, KF3, KF4, KF5, KF6, KF7, KF8, KF9, KF10]), hatfield)
+               - hatfield: if(age>=GRADUATIONAGE_druhy_stupen+1 and age<=GRADUATIONAGE_ine and INE, choice([0,1,2,3,4,5,6,7,8,9,10], [IF0, IF1, IF2, IF3, IF4, IF5, IF6, IF7, IF8, IF9, IF10]), hatfield)
+               - hatfield: if((age>=GRADUATIONAGE_gymnazia_8+1 and age<=GRADUATIONAGE_vysoke_skoly and VYSOKA_SKOLA_1) or (age>=GRADUATIONAGE_gymnazia_4+1 and age<=GRADUATIONAGE_vysoke_skoly and VYSOKA_SKOLA_1) or (age>=GRADUATIONAGE_odborne_skoly+1 and age<=GRADUATIONAGE_vysoke_skoly and VYSOKA_SKOLA_1) or (age>=GRADUATIONAGE_konzervatoria+1 and age<=GRADUATIONAGE_vysoke_skoly and VYSOKA_SKOLA_1) or (age>=GRADUATIONAGE_ine+1 and age<=GRADUATIONAGE_vysoke_skoly and VYSOKA_SKOLA_1), choice([0,1,2,3,4,5,6,7,8,9,10], [VF0, VF1, VF2, VF3, VF4, VF5, VF6, VF7, VF8, VF9, VF10]), hatfield)
+               - hatfield: if(age>=GRADUATIONAGE_vysoke_skoly+1 and age<=GRADUATIONAGE_vysoke_skoly_dok and VYSOKA_SKOLA_3, choice([0,1,2,3,4,5,6,7,8,9,10], [DF0, DF1, DF2, DF3, DF4, DF5, DF6, DF7, DF8, DF9, DF10]), hatfield)
+               
+            
+             edulev_init(): 
+               - gymnazium_score: if(hatlev5==3, 1, 0)
+               - odborne_score: if(hatlev5==3, 1, 0)
+               - konzervatoria_score: if(hatlev5==3, 1, 0)
+               - ine_score: if(hatlev5==3, 1, 0)
+               - vysoke_score: if(hatlev5==3 or hatlev5==4, 1, 0)
+               - doktorand_score: if(hatlev5==5, 1, 0)
+
+               - skolka_spec: if(age==GRADUATIONAGE_skolka, align(0.0, 'skolka_5_spec.csv'), False)
+               - hatlev: if(skolka_spec,2,hatlev)
+               - skolka_: if(age==GRADUATIONAGE_skolka, align(0.0, 'skolka_5.csv', filter=skolka_spec==False), False)
+               - hatlev: if(skolka_,1,hatlev)
+               - skolka_spec: if(age==GRADUATIONAGE_skolka-1, align(0.0, 'skolka_4_spec.csv'), False)
+               - hatlev: if(skolka_spec,2,hatlev)
+               - skolka_: if(age==GRADUATIONAGE_skolka-1, align(0.0, 'skolka_4.csv', filter=skolka_spec==False), False)
+               - hatlev: if(skolka_,1,hatlev)
+               - skolka_: if(age==GRADUATIONAGE_skolka-2, align(0.0, 'skolka_3_spec.csv'), False)
+               - hatlev: if(skolka_spec,2,hatlev)    
+               - skolka_: if(age==GRADUATIONAGE_skolka-2, align(0.0, 'skolka_3.csv', filter=skolka_spec==False), False)
+               - hatlev: if(skolka_,1,hatlev)    
+               - skolka_: if(age==GRADUATIONAGE_skolka-3, align(0.0, 'skolka_2_spec.csv'), False)
+               - hatlev: if(skolka_spec,2,hatlev)               
+               - skolka_: if(age==GRADUATIONAGE_skolka-3, align(0.0, 'skolka_2.csv', filter=skolka_spec==False), False)
+               - hatlev: if(skolka_,1,hatlev)               
+
+               - zostava_skolka_spec: if(age==GRADUATIONAGE_skolka+1, align(0.0, 'zostava_skolka_1_spec.csv'), False)
+               - zostava_skolka: if(age==GRADUATIONAGE_skolka+1, align(0.0, 'zostava_skolka_1.csv'), False) 
+               
+               - prvy_stupen_: if(age>GRADUATIONAGE_skolka and age<=GRADUATIONAGE_prvy_stupen, True, False)
+               - hatlev: if(prvy_stupen_,3,hatlev)
+
+               - zak_skola_spec_skore: if(hatlev==4,1,0)
+               - level: if(age==6 and hatlev==3, align(zak_skola_spec_skore, 'zak_skola_spec_6.csv'), False)
+               - hatlev: if(level, 4, hatlev)
+               - level: if(age==7 and hatlev>=3 and hatlev<=4, align(zak_skola_spec_skore, 'zak_skola_spec_7.csv'), False)
+               - hatlev: if(level, 4, hatlev)
+               - level: if(age==8 and hatlev>=3 and hatlev<=4, align(zak_skola_spec_skore, 'zak_skola_spec_8.csv'), False)
+               - hatlev: if(level, 4, hatlev)
+               - level: if(age==9 and hatlev>=3 and hatlev<=4, align(zak_skola_spec_skore, 'zak_skola_spec_9.csv'), False)
+               - hatlev: if(level, 4, hatlev)     
+               
+                             
+               - druhy_stupen_: if(age>GRADUATIONAGE_prvy_stupen and age<=GRADUATIONAGE_druhy_stupen and hatlev==-1, True, False)
+               - hatlev: if(druhy_stupen_,6,hatlev) 
+               - druhy_stupen_: if(age==GRADUATIONAGE_druhy_stupen+1 and hatlev==-1, align(0.0, 'zostava_druhy_stupen_1.csv'), False)
+               - zostava_druhy_stupen: if(druhy_stupen_, True, zostava_druhy_stupen)
+               - hatlev: if(druhy_stupen_,6,hatlev) 
+               - druhy_stupen_: if(age==GRADUATIONAGE_druhy_stupen+2 and hatlev==-1, align(0.0, 'zostava_druhy_stupen_2.csv'), False)
+               - zostava_druhy_stupen: if(druhy_stupen_, True, zostava_druhy_stupen)
+               - hatlev: if(druhy_stupen_,6,hatlev) 
+               - druhy_stupen_: if(age==GRADUATIONAGE_druhy_stupen+3 and hatlev==-1, align(0.0, 'zostava_druhy_stupen_3.csv'), False)
+               - zostava_druhy_stupen: if(druhy_stupen_, True, zostava_druhy_stupen)
+               - hatlev: if(druhy_stupen_,6,hatlev) 
+
+               
+               
+               - level: if(age==10 and hatlev>=6 and hatlev<=6, align(zak_skola_spec_skore, 'zak_skola_spec_10.csv'), False)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==11 and hatlev>=6 and hatlev<=7, align(zak_skola_spec_skore, 'zak_skola_spec_11.csv'), False)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==12 and hatlev>=6 and hatlev<=7, align(zak_skola_spec_skore, 'zak_skola_spec_12.csv'), False)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==13 and hatlev>=6 and hatlev<=7, align(zak_skola_spec_skore, 'zak_skola_spec_13.csv'), False)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==14 and hatlev>=6 and hatlev<=7, align(zak_skola_spec_skore, 'zak_skola_spec_14.csv'), False)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==15 and hatlev>=6 and hatlev<=7, align(zak_skola_spec_skore, 'zak_skola_spec_15.csv'), False)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==16 and hatlev>=6 and hatlev<=7, align(zak_skola_spec_skore, 'zak_skola_spec_16.csv'), False)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==17 and hatlev>=6 and hatlev<=7, align(zak_skola_spec_skore, 'zak_skola_spec_17.csv'), False)
+               - hatlev: if(level, 7, hatlev)     
+               - level: if(age==18 and hatlev>=6 and hatlev<=7, align(zak_skola_spec_skore, 'zak_skola_spec_18.csv'), False)
+               - hatlev: if(level, 7, hatlev)     
+
+               - gymnazia_8_: if(age==GRADUATIONAGE_prvy_stupen+2, align(gymnazium_score, 'gymnazium_4_1.csv', leave=hatlev==7 or hatlev==8), False)
+               - hatlev: if(gymnazia_8_,9,hatlev) 
+               - gymnazia_8_: if(age==GRADUATIONAGE_prvy_stupen+3, align(gymnazium_score, 'gymnazium_8_2.csv', leave=hatlev==7 or hatlev==8), False)
+               - hatlev: if(gymnazia_8_,9,hatlev) 
+               - gymnazia_8_: if(age==GRADUATIONAGE_prvy_stupen+4, align(gymnazium_score, 'gymnazium_8_2.csv', leave=hatlev==7 or hatlev==8), False)
+               - hatlev: if(gymnazia_8_,9,hatlev) 
+               - gymnazia_8_: if(age==GRADUATIONAGE_prvy_stupen+5, align(gymnazium_score, 'gymnazium_8_2.csv', leave=hatlev==7 or hatlev==8), False)
+               - hatlev: if(gymnazia_8_,9,hatlev) 
+               - gymnazia_8_: if(age==GRADUATIONAGE_prvy_stupen+6, align(gymnazium_score, 'gymnazium_8_2.csv', leave=hatlev==7 or hatlev==8), False)
+               - hatlev: if(gymnazia_8_,9,hatlev) 
+               - gymnazia_8_: if(age==GRADUATIONAGE_prvy_stupen+7, align(gymnazium_score, 'gymnazium_8_2.csv', leave=hatlev==7 or hatlev==8), False)
+               - hatlev: if(gymnazia_8_,9,hatlev) 
+               - gymnazia_8_: if(age==GRADUATIONAGE_prvy_stupen+8, align(gymnazium_score, 'gymnazium_8_2.csv', leave=hatlev==7 or hatlev==8), False)
+               - zostava_gymnazium_8: if(gymnazia_8_, True, False)
+               - gymnazia_8_: if(age==GRADUATIONAGE_prvy_stupen+8, align(gymnazium_score, 'zostava_gymnazium_8_1.csv', filter=gymnazia_8_, leave=hatlev==7 or hatlev==8), False)
+               - hatlev: if(gymnazia_8_,9,hatlev) 
+               - gymnazia_8_: if(age==GRADUATIONAGE_prvy_stupen+9, align(gymnazium_score, 'gymnazium_8_2.csv', leave=hatlev==7 or hatlev==8), False)
+               - zostava_gymnazium_8: if(gymnazia_8_, True, zostava_gymnazium_8)   
+               - gymnazia_8_: if(age==GRADUATIONAGE_prvy_stupen+9, align(gymnazium_score, 'zostava_gymnazium_8_2.csv', filter=gymnazia_8_, leave=hatlev==7 or hatlev==8), False)
+               - hatlev: if(gymnazia_8_,9,hatlev) 
+            
+               
+#               gymnazia 4              
+               - gymnazia_4_: if(age==GRADUATIONAGE_druhy_stupen, align(gymnazium_score, 'gymnazium_4_1.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or zostava_druhy_stupen), False)
+               - hatlev: if(gymnazia_4_,10,hatlev) 
+               - gymnazia_4_: if(age==GRADUATIONAGE_druhy_stupen+1, align(gymnazium_score, 'gymnazium_4_2.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or zostava_druhy_stupen), False)
+               - hatlev: if(gymnazia_4_,10,hatlev) 
+               - gymnazia_4_: if(age==GRADUATIONAGE_druhy_stupen+2, align(gymnazium_score, 'gymnazium_4_3.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or zostava_druhy_stupen), False)
+               - hatlev: if(gymnazia_4_,10,hatlev) 
+               - gymnazia_4_: if(age==GRADUATIONAGE_druhy_stupen+3, align(gymnazium_score, 'gymnazium_4_3.csv', leave=hatlev==7 or hatlev==8 or hatlev==9), False)
+               - hatlev: if(gymnazia_4_,10,hatlev) 
+               - gymnazia_4_: if(age==GRADUATIONAGE_druhy_stupen+4, align(gymnazium_score, 'gymnazium_4_3.csv', leave=hatlev==7 or hatlev==8 or hatlev==9), False)
+               - hatlev: if(gymnazia_4_,10,hatlev) 
+               - gymnazia_4_: if(age==GRADUATIONAGE_druhy_stupen+5, align(gymnazium_score, 'gymnazium_4_3.csv', leave=hatlev==7 or hatlev==8 or hatlev==9), False)
+               - gymnazia_4_: if(age==GRADUATIONAGE_druhy_stupen+5, align(gymnazium_score, 'zostava_gymnazium_4_1.csv', filter=gymnazia_4_, leave=hatlev==7 or hatlev==8 or hatlev==9), False)
+               - zostava_gymnazium_4: if(gymnazia_4_, True, False)
+               - hatlev: if(gymnazia_4_,10,hatlev) 
+               - gymnazia_4_: if(age==GRADUATIONAGE_druhy_stupen+6, align(gymnazium_score, 'gymnazium_4_3.csv', leave=hatlev==7 or hatlev==8 or hatlev==9), False)
+               - gymnazia_4_: if(age==GRADUATIONAGE_druhy_stupen+6, align(gymnazium_score, 'zostava_gymnazium_4_2.csv', filter=gymnazia_4_, leave=hatlev==7 or hatlev==8), False)
+               - zostava_gymnazium_4: if(gymnazia_4_, True, zostava_gymnazium_4)
+               - hatlev: if(gymnazia_4_,10,hatlev) 
+               - gymnazia_4_: if(age==GRADUATIONAGE_druhy_stupen+7, align(gymnazium_score, 'gymnazium_4_3.csv', leave=hatlev==7 or hatlev==8 or hatlev==9), False)
+               - gymnazia_4_: if(age==GRADUATIONAGE_druhy_stupen+7, align(gymnazium_score, 'zostava_gymnazium_4_3.csv', filter=gymnazia_4_, leave=hatlev==7 or hatlev==8), False)
+               - hatlev: if(gymnazia_4_,10,hatlev) 
+
+               
+               ################################ konzervatoria 
+               - konzervatoria_score: if(hatlev==12, 1,0)
+               - level: if(age==11 , align(konzervatoria_score, 'konzervatorium_11.csv', leave=hatlev==7 or hatlev==8 or hatlev==9), False)
+               - hatlev: if(level, 12, hatlev)
+               - level: if(age==12 , align(konzervatoria_score, 'konzervatorium_12.csv', leave=hatlev==7 or hatlev==8 or hatlev==9), False)
+               - hatlev: if(level, 12, hatlev)
+               - level: if(age==13 , align(konzervatoria_score, 'konzervatorium_13.csv', leave=hatlev==7 or hatlev==8 or hatlev==9), False)
+               - hatlev: if(level, 12, hatlev)
+               - level: if(age==14 , align(konzervatoria_score, 'konzervatorium_14.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10), False)
+               - hatlev: if(level, 12, hatlev)               
+               - level: if(age==15 , align(konzervatoria_score, 'konzervatorium_15.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10), False)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==16 , align(konzervatoria_score, 'konzervatorium_16.csv', leave=hatlev==7 or hatlev==9 or hatlev==10), False)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==17 , align(konzervatoria_score, 'konzervatorium_17.csv', leave=hatlev==7 or hatlev==9 or hatlev==10), False)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==18 , align(konzervatoria_score, 'konzervatorium_18.csv', leave=hatlev==7 or hatlev==9 or hatlev==10), False)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==19 , align(konzervatoria_score, 'konzervatorium_19.csv', leave=hatlev==7 or hatlev==9 or hatlev==10), False)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==20 , align(konzervatoria_score, 'konzervatorium_20.csv', leave=hatlev==10), False)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==21 , align(konzervatoria_score, 'konzervatorium_21.csv', leave=hatlev==10), False)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==22 , align(konzervatoria_score, 'konzervatorium_22.csv', leave=hatlev==10), False)
+               - hatlev: if(level, 12, hatlev)     
+               - level: if(age==23 , align(konzervatoria_score, 'konzervatorium_23.csv', leave=hatlev==10), False)
+               - hatlev: if(level, 12, hatlev)  
+               - level: if(age==24 , align(konzervatoria_score, 'konzervatorium_24.csv'), False)
+               - hatlev: if(level, 12, hatlev) 
+               - level: if(age==25 , align(konzervatoria_score, 'konzervatorium_25.csv'), False)
+               - hatlev: if(level, 12, hatlev)                
+               - level: if(age==26 , align(konzervatoria_score, 'konzervatorium_26.csv'), False)
+               - hatlev: if(level, 12, hatlev)  
+               - level: if(age==27 , align(konzervatoria_score, 'konzervatorium_27.csv'), False)
+               - hatlev: if(level, 12, hatlev)  
+               - level: if(age==28 , align(konzervatoria_score, 'konzervatorium_28.csv'), False)
+               - hatlev: if(level, 12, hatlev)  
+               - level: if(age==29 , align(konzervatoria_score, 'konzervatorium_29.csv'), False)
+               - hatlev: if(level, 12, hatlev)  
+               - level: if(age==30 , align(konzervatoria_score, 'konzervatorium_30.csv'), False)
+               - hatlev: if(level, 12, hatlev)  
+               - level: if(age==31 , align(konzervatoria_score, 'konzervatorium_31.csv'), False)
+               - hatlev: if(level, 12, hatlev)  
+               - level: if(age==32 , align(konzervatoria_score, 'konzervatorium_32.csv'), False)
+               - hatlev: if(level, 12, hatlev)  
+               - level: if(age==33 , align(konzervatoria_score, 'konzervatorium_33.csv'), False)
+               - hatlev: if(level, 12, hatlev) 
+               - level: if(age==34 , align(konzervatoria_score, 'konzervatorium_34.csv'), False)
+               - hatlev: if(level, 12, hatlev)  
+               - level: if(age==35 , align(konzervatoria_score, 'konzervatorium_35.csv'), False)
+               - hatlev: if(level, 12, hatlev)  
+               - level: if(age==36 , align(konzervatoria_score, 'konzervatorium_36.csv'), False)
+               - hatlev: if(level, 12, hatlev)  
+               - level: if(age==37 , align(konzervatoria_score, 'konzervatorium_37.csv'), False)
+               - hatlev: if(level, 12, hatlev)  
+               - level: if(age==38 , align(konzervatoria_score, 'konzervatorium_38.csv'), False)
+               - hatlev: if(level, 12, hatlev)  
+               - level: if(age==39 , align(konzervatoria_score, 'konzervatorium_39.csv'), False)
+               - hatlev: if(level, 12, hatlev)                 
+               
+               
+               ################################ sss 
+               - sss_score: if(hatlev==13, 1,0)              
+               - level: if(age==15 , align(sss_score, 'sss_15.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==12), False)
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==16 , align(sss_score, 'sss_16.csv', leave=hatlev==7 or hatlev==9 or hatlev==10 or hatlev==12), False)
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==17 , align(sss_score, 'sss_17.csv', leave=hatlev==7 or hatlev==9 or hatlev==10 or hatlev==12), False)
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==18 , align(sss_score, 'sss_18.csv', leave=hatlev==7 or hatlev==9 or hatlev==10 or hatlev==12), False)
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==19 , align(sss_score, 'sss_19.csv', leave=hatlev==7 or hatlev==9 or hatlev==10 or hatlev==12), False)
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==20 , align(sss_score, 'sss_20.csv', leave=hatlev==10 or hatlev==12), False)
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==21 , align(sss_score, 'sss_21.csv', leave=hatlev==10 or hatlev==12), False)
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==22 , align(sss_score, 'sss_22.csv', leave=hatlev==10 or hatlev==12), False)
+               - hatlev: if(level, 13, hatlev)     
+               - level: if(age==23 , align(sss_score, 'sss_23.csv', leave=hatlev==10 or hatlev==12), False)
+               - hatlev: if(level, 13, hatlev)  
+               - level: if(age==24 , align(sss_score, 'sss_24.csv', leave=hatlev==12), False)
+               - hatlev: if(level, 13, hatlev) 
+               - level: if(age==25 , align(sss_score, 'sss_25.csv', leave=hatlev==12), False)
+               - hatlev: if(level, 13, hatlev)     
+
+
+#               ine              
+               - ine_: if(age==GRADUATIONAGE_druhy_stupen, align(ine_score, 'ine_1.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - hatlev: if(ine_,14,hatlev) 
+               - ine_: if(age==GRADUATIONAGE_druhy_stupen+1, align(ine_score, 'ine_2.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - hatlev: if(ine_,14,hatlev) 
+               - ine_: if(age==GRADUATIONAGE_druhy_stupen+2, align(ine_score, 'ine_3.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - hatlev: if(ine_,14,hatlev) 
+               - ine_: if(age==GRADUATIONAGE_druhy_stupen+3, align(ine_score, 'ine_4.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - hatlev: if(ine_,14,hatlev) 
+               - ine_: if(age==GRADUATIONAGE_druhy_stupen+4, align(ine_score, 'ine_5.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - hatlev: if(ine_,14,hatlev) 
+               - ine_: if(age==GRADUATIONAGE_druhy_stupen+5, align(ine_score, 'ine_5.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - ine_: if(age==GRADUATIONAGE_druhy_stupen+5, align(ine_score, 'zostava_ine_1.csv', filter=ine_, leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - zostava_ine: if(ine_, True, False)
+               - hatlev: if(ine_,14,hatlev) 
+               - ine_: if(age==GRADUATIONAGE_druhy_stupen+6, align(ine_score, 'ine_5.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - ine_: if(age==GRADUATIONAGE_druhy_stupen+6, align(ine_score, 'zostava_ine_2.csv', filter=ine_, leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - zostava_ine: if(ine_, True, zostava_ine)
+               - hatlev: if(ine_,14,hatlev) 
+               - ine_: if(age==GRADUATIONAGE_druhy_stupen+7, align(ine_score, 'ine_5.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - ine_: if(age==GRADUATIONAGE_druhy_stupen+7, align(ine_score, 'zostava_ine_3.csv', filter=ine_, leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10 or hatlev==11 or hatlev==12 or hatlev==13 or zostava_druhy_stupen), False)
+               - hatlev: if(ine_,14,hatlev) 
+               
+
+               
+               ################################ sos 
+               - odborne_score: if(hatlev==11, 1,0)
+               - level: if(age==14 , align(odborne_score, 'sos_14.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14 ), False)
+               - hatlev: if(level, 11, hatlev)
+               - level: if(age==15 , align(odborne_score, 'sos_15_19.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 11, hatlev)
+               - level: if(age==16 , align(odborne_score, 'sos_15_19.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 11, hatlev)
+               - level: if(age==17 , align(odborne_score, 'sos_15_19.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 11, hatlev)                            
+               - level: if(age==18 , align(odborne_score, 'sos_15_19.csv', leave=hatlev==7 or hatlev==8 or hatlev==9 or hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14 or zostava_druhy_stupen), False)
+               - hatlev: if(level, 11, hatlev)                 
+               - level: if(age==19 , align(odborne_score, 'sos_15_19.csv', leave=hatlev==9 or hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14), False)
+               - zostava_sos: if(level, True, False)
+               - hatlev: if(level, 11, hatlev)     
+               - level: if(age==20 , align(odborne_score, 'sos_20.csv', leave=hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14), False)
+               - zostava_sos: if(level, True, zostava_sos)               
+               - hatlev: if(level, 11, hatlev)     
+               - level: if(age==21 , align(odborne_score, 'sos_21.csv', leave=hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14), False)
+               - zostava_sos: if(level, True, zostava_sos)                 
+               - hatlev: if(level, 11, hatlev)     
+               - level: if(age==22 , align(odborne_score, 'sos_22.csv', leave=hatlev==10  or hatlev==12 or hatlev==13 or hatlev==14), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev)     
+               - level: if(age==23 , align(odborne_score, 'sos_23.csv', leave=hatlev==12 or hatlev==13 or hatlev==14), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev)     
+               - level: if(age==24 , align(odborne_score, 'sos_24.csv', leave=hatlev==12 or hatlev==13 or hatlev==14), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev)     
+               - level: if(age==25 , align(odborne_score, 'sos_25.csv', leave=hatlev==12 or hatlev==13 or hatlev==14), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev)     
+               - level: if(age==26 , align(odborne_score, 'sos_26.csv'), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev)  
+               - level: if(age==27 , align(odborne_score, 'sos_27.csv'), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev) 
+               - level: if(age==28 , align(odborne_score, 'sos_28.csv'), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev)                
+               - level: if(age==29 , align(odborne_score, 'sos_29.csv'), False)
+               - zostava_sos: if(level, True, zostava_sos)  
+               - hatlev: if(level, 11, hatlev)   
+               
+ 
+             statusing(): 
+               - status1y: status                             
+               - status: -1               
+
+             study():
+               - hatlev: if(age<=13 and (hatlev==10 or hatlev==11 or hatlev>=13), 6, hatlev)  
+               - student: if(age<=GRADUATIONAGE_druhy_stupen, True, False)
+               - student: if(hatlev==9, if(age<=GRADUATIONAGE_gymnazia_8, True, False), student)
+               - student: if(hatlev==10, if(age<=GRADUATIONAGE_gymnazia_4, True, False), student)
+               - student: if(hatlev==11, if(age<=GRADUATIONAGE_odborne_skoly, True, False), student)                            
+               - student: if(hatlev==12, if(age<=GRADUATIONAGE_konzervatoria, True, False), student)  
+               - student: if(hatlev==13, if(age<=GRADUATIONAGE_sss, True, False), student)      
+               - student: if(hatlev==14, if(age<=GRADUATIONAGE_ine, True, False), student) 
+               - student: if(age>=17 and hatlev==8, False, student)               
+               - student: if(zostava_druhy_stupen or zostava_druhy_stupen_n or zostava_druhy_stupen_spec or zostava_gymnazium_8 or zostava_gymnazium_4 or zostava_konzervatoriu or zostava_sos or zostava_ine or zostava_sss or zostava_vys_1 or zostava_vys_2 or zostava_vys_1_2 or zostava_vys_3, True, student)
+               - status: if(student, 3, status)  
+               - absolvent: if(status1y==3 and status!=3, True, False)
+              #  odbory vzdelania pre absolventov
+               - hatfield: if(absolvent and hatlev==15, choice([0,1,2,3,4,5,6,7,8,9,10], [GF0, GF1, GF2, GF3, GF4, GF5, GF6, GF7, GF8, GF9, GF10]), hatfield)
+               - hatfield: if(absolvent and (hatlev==16 or hatlev==17), choice([0,1,2,3,4,5,6,7,8,9,10], [OF0, OF1, OF2, OF3, OF4, OF5, OF6, OF7, OF8, OF9, OF10]), hatfield)
+               - hatfield: if(absolvent and hatlev==18, choice([0,1,2,3,4,5,6,7,8,9,10], [KF0, KF1, KF2, KF3, KF4, KF5, KF6, KF7, KF8, KF9, KF10]), hatfield)
+
+               
+             csv_output():
+               - csv(period, groupby(period, sex, age, okres, period), fname='age_sex.csv', mode='a')
+#               - csv(period, groupby(period, age, okres_m, hatlev, status, period, filter=age<=40 and hatlev<=6), fname='hatlev_1.csv', mode='a')
+#               - csv(period, groupby(period, age, okres_m, hatlev, status, period, filter=age<=40 and hatlev>6 and hatlev<=12), fname='hatlev_2.csv', mode='a')
+#               - csv(period, groupby(period, age, okres_m, hatlev, status, period, filter=age<=40 and hatlev>12), fname='hatlev_3.csv', mode='a')
+
+#               - csv(period, groupby(period, sex, age, okres, status, hatlev,  period, filter=age>=0 and age<=25), fname='vystup_1.csv', mode='a')
+#               - csv(period, groupby(period, sex, age, okres, status, hatlev,  period, filter=age>=26 and age<=50), fname='vystup_2.csv', mode='a')
+#               - csv(period, groupby(period, sex, age, okres, status, hatlev,  period, filter=age>=51 and age<=75), fname='vystup_3.csv', mode='a')
+#               - csv(period, groupby(period, sex, age, okres, status, hatlev,  period, filter=age>=76), fname='vystup_4.csv', mode='a')
+
+#               - csv(period, groupby(period, sex, age, absolvent, hatlev,  hatfield, period, filter=age>14 and age<42 and hatlev>=9), fname='absolvent.csv', mode='a')
+               
+simulation: 
+    init: 
+        - person: [age1, nace1, edulev_init, edufield_init]
+    processes:
+        - person: [ageing, birth, death, mobilita_vnutorna, immigration, edulev, edufield, statusing, study, csv_output]    
+
+    input:
+        path:   "INPUT_DATA"
+        file:   "cenzus.h5"
+
+    output:
+        path:   "OUTPUT_DATA"
+        file:   "simulation.h5"
+        
+    start_period: 2022
+    
+#    periods: 19
+    periods: 1
+    random_seed: 1  

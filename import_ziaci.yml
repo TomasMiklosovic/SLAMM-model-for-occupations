@@ -1,0 +1,17 @@
+output: INPUT_DATA\cenzus.h5     
+entities:
+    person:
+       path: INPUT_DATA\sample_100.csv
+       fields:
+            - sex: int
+            - okres: int
+            - age: int
+            - country_b: int
+            - number_children: int
+            - nahoda: float
+            - nace: int
+            - isco: int
+            - hatlevp: int
+            - status: int
+
+
